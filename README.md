@@ -41,3 +41,14 @@ Android APK 作为 GitHub Release 附件发布：
 - 其余画面、纹理、模型、关卡与音效由游戏代码实时生成。
 
 游戏含惊悚、追逐、闪烁灯光与突然出现的画面，建议 16 岁以上；光敏性癫痫患者请谨慎游玩。
+
+## 部署记录
+
+- 平台：GitHub Pages（免费，公开仓库；需要 HTTPS 时自动开启）
+- 仓库：https://github.com/qyq2009/dont-look-back
+- 站点：https://qyq2009.github.io/dont-look-back/
+- Pages 来源：`main` 分支，根目录 `/`，`.nojekyll` 关闭 Jekyll 处理
+- 管理员账号：GitHub `qyq2009`
+- APK：GitHub Release `v1.11.0` 附件 `dont-look-back-night-shift-run-v1.11.0.apk`
+- 日常更新：把本目录的 `index.html`、`assets/`、`robots.txt`、`sitemap.xml` 推到 `main`，Pages 会自动重建；更新 APK 则新建 Release 或替换附件（版本号和站点按钮链接要一起改）
+- 本次站点首次上线：2026-12-25
