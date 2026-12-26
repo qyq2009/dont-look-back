@@ -5,7 +5,8 @@
 - 网站地址：https://qyq2009.github.io/dont-look-back/
 - 下载 Android APK：https://github.com/qyq2009/dont-look-back/releases/tag/v1.11.0
 - 蓝奏云镜像（下载端免登录、不限速；提取码 `7zq2`）：https://wwaqq.lanzoum.com/imHUL4kthc2f
-- 当前游戏版本：v1.11.0（Android 7.0+，约 55 MB）
+- 电脑网页版（浏览器直接玩）：https://qyq2009.github.io/dont-look-back/play/
+- 当前游戏版本：v1.11.0（Android 7.0+，约 55 MB；电脑网页版可在浏览器直接玩）
 
 ## 这是什么
 
@@ -24,9 +25,10 @@
 - `assets/og.jpg`：社交分享图（1200×630）
 - `assets/qr.png`：下载区二维码
 - `assets/favicon.png`：站点图标
+- `play/`：电脑网页版（浏览器直接玩）的构建文件与资源
 - `robots.txt` / `sitemap.xml` / `.nojekyll`
 
-画面素材来自《别回头》开场短片；游戏内使用实时生成的 3D 画面。完整制作说明和游戏本体不在本仓库中。
+画面素材来自《别回头》开场短片；游戏内使用实时生成的 3D 画面。完整游戏源码与制作说明不在本仓库中，`play/` 是编译后的网页版。
 
 ## 下载
 
@@ -36,6 +38,15 @@ Android APK 有两种下载方式：
 - 蓝奏云镜像（下载端免登录、不限速；提取码 `7zq2`）：<https://wwaqq.lanzoum.com/imHUL4kthc2f>
 
 站点下载区同时提供 GitHub 与蓝奏云入口。更新 Release 附件时，如继续使用蓝奏云镜像，请重新上传 APK，并同步更新站点中的镜像链接与提取码。
+
+## 电脑网页版
+
+电脑浏览器直接打开：<https://qyq2009.github.io/dont-look-back/play/>
+
+- 免安装，推荐使用 Chrome / Edge；手机版和网页版共用同一个邮箱账号。
+- 键盘：A / D 换道，空格或 W 起跳，S 或 ↓ 滑铲，Q 按住回头，P 暂停。
+- 与 Android APK 共用 Bmob 在线排行榜，登录后成绩会自动提交。
+- `play/index.html` 来自游戏项目的 `别回头_跑酷.html`；同目录还需要 `intro.mp4`、`tip.png`、`map_style_b2.svg`、`map_style_b3.jpg` 和 `music_b2.mp3`、`music_b3.mp3`、`music_run.mp3`、`music_title.mp3`。更新游戏版本时需要一并替换。
 
 ## 许可与署名
 
@@ -53,6 +64,7 @@ Android APK 有两种下载方式：
 - Pages 来源：`main` 分支，根目录 `/`，`.nojekyll` 关闭 Jekyll 处理
 - 管理员账号：GitHub `qyq2009`
 - APK：GitHub Release `v1.11.0` 附件 `dont-look-back-night-shift-run-v1.11.0.apk`
-- 日常更新：把本目录的 `index.html`、`assets/`、`robots.txt`、`sitemap.xml` 推到 `main`，Pages 会自动重建；更新 APK 则新建 Release 或替换附件（版本号、站点按钮链接和蓝奏云镜像也要一起改）
+- 日常更新：把本目录的 `index.html`、`assets/`、`play/`、`robots.txt`、`sitemap.xml` 推到 `main`，Pages 会自动重建；更新 APK 则新建 Release 或替换附件（版本号、站点按钮链接和蓝奏云镜像也要一起改）
 - 本次站点首次上线：2026-12-25
 - 2026-12-26：站点首屏、下载区、FAQ 与页脚加入蓝奏云镜像（提取码 `7zq2`）；GitHub Release 发布说明也同步加入镜像链接。
+- 2026-12-26：新增电脑网页版 `/play/`（同一份 Web 构建与资源），入口加入导航、首屏、下载区、FAQ 与页脚；网页版与安卓版共用在线排行榜。
