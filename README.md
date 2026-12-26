@@ -3,10 +3,10 @@
 《别回头 · 夜班跑酷》的静态宣传页，部署在 **GitHub Pages**（免费）。
 
 - 网站地址：https://qyq2009.github.io/dont-look-back/
-- 下载 Android APK：https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.0
-- 蓝奏云镜像（下载端免登录、不限速；提取码 `3czb`）：https://wwaqq.lanzoum.com/iVwpb4kty8ub
+- 下载 Android APK：https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.1
+- 蓝奏云镜像（下载端免登录、不限速；提取码 `hwfu`）：https://wwaqq.lanzoum.com/iQUHH4ku33pg
 - 电脑网页版（浏览器直接玩）：https://qyq2009.github.io/dont-look-back/play/
-- 当前游戏版本：v1.12.0（Android 7.0+，约 55 MB；电脑网页版可在浏览器直接玩）
+- 当前游戏版本：v1.12.1（Android 7.0+，约 55 MB；电脑网页版可在浏览器直接玩）
 
 ## 这是什么
 
@@ -35,8 +35,8 @@
 
 Android APK 有两种下载方式：
 
-- GitHub Release 附件（固定版本）：<https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.0>
-- 蓝奏云镜像（下载端免登录、不限速；提取码 `3czb`）：<https://wwaqq.lanzoum.com/iVwpb4kty8ub>
+- GitHub Release 附件（固定版本）：<https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.1>
+- 蓝奏云镜像（下载端免登录、不限速；提取码 `hwfu`）：<https://wwaqq.lanzoum.com/iQUHH4ku33pg>
 
 站点下载区同时提供 GitHub 与蓝奏云入口。更新 Release 附件时，如继续使用蓝奏云镜像，请重新上传 APK，并同步更新站点中的镜像链接与提取码。
 
@@ -64,9 +64,10 @@ Android APK 有两种下载方式：
 - 站点：https://qyq2009.github.io/dont-look-back/
 - Pages 来源：`main` 分支，根目录 `/`，`.nojekyll` 关闭 Jekyll 处理
 - 管理员账号：GitHub `qyq2009`
-- APK：GitHub Release `v1.12.0` 附件 `dont-look-back-night-shift-run-v1.12.0.apk`
+- APK：GitHub Release `v1.12.1` 附件 `dont-look-back-night-shift-run-v1.12.1.apk`
 - 日常更新：把本目录的 `index.html`、`assets/`、`play/`、`robots.txt`、`sitemap.xml` 推到 `main`，Pages 会自动重建；更新 APK 则新建 Release 或替换附件（版本号、站点按钮链接和蓝奏云镜像也要一起改）
 - 本次站点首次上线：2026-12-25
 - 2026-12-26：站点首屏、下载区、FAQ 与页脚加入蓝奏云镜像（提取码 `7zq2`）；GitHub Release 发布说明也同步加入镜像链接。
 - 2026-12-26：新增电脑网页版 `/play/`（同一份 Web 构建与资源），入口加入导航、首屏、下载区、FAQ 与页脚；网页版与安卓版共用在线排行榜。
 - 2026-12-26：更新到 v1.12.0，加入 B1 旧锅炉房（B3 → B2 → B1 循环）、标题页公告与更新按钮；PC 网页版同步替换为 v1.12.0，新增公告 FAQ 和下载区提示；蓝奏云镜像重新上传（新链接提取码 `3czb`）。
+- 2026-12-26：更新到 v1.12.1，修复反馈：排行榜按账号去重、只显示每人最佳；压低 B1 旧锅炉房地板高光/锅炉点光并轻微收敛整体地板反光。同步替换 APK、PC 网页版和宣传站下载链接；蓝奏云镜像新链接提取码 `hwfu`。
