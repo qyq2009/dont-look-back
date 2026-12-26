@@ -3,10 +3,10 @@
 《别回头 · 夜班跑酷》的静态宣传页，部署在 **GitHub Pages**（免费）。
 
 - 网站地址：https://qyq2009.github.io/dont-look-back/
-- 下载 Android APK：https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.5
+- 下载 Android APK：https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.6
 - 蓝奏云镜像（下载端免登录、不限速；提取码 `a4b1`）：https://wwaqq.lanzoum.com/i3TnO4kulg1i
 - 电脑网页版（浏览器直接玩）：https://qyq2009.github.io/dont-look-back/play/
-- 当前游戏版本：v1.12.5（Android 7.0+，约 55 MB；电脑网页版可在浏览器直接玩）
+- 当前游戏版本：v1.12.6（Android 7.0+，约 65 MB；电脑网页版可在浏览器直接玩）
 
 ## 这是什么
 
@@ -35,7 +35,7 @@
 
 Android APK 有两种下载方式：
 
-- GitHub Release 附件（固定版本）：<https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.5>
+- GitHub Release 附件（固定版本）：<https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.6>
 - 蓝奏云镜像（下载端免登录、不限速；提取码 `a4b1`）：<https://wwaqq.lanzoum.com/i3TnO4kulg1i>
 
 站点下载区同时提供 GitHub 与蓝奏云入口。更新 Release 附件时，如继续使用蓝奏云镜像，请重新上传 APK，并同步更新站点中的镜像链接与提取码。
@@ -64,7 +64,7 @@ Android APK 有两种下载方式：
 - 站点：https://qyq2009.github.io/dont-look-back/
 - Pages 来源：`main` 分支，根目录 `/`，`.nojekyll` 关闭 Jekyll 处理
 - 管理员账号：GitHub `qyq2009`
-- APK：GitHub Release `v1.12.5` 附件 `dont-look-back-night-shift-run-v1.12.5.apk`
+- APK：GitHub Release `v1.12.6` 附件 `dont-look-back-night-shift-run-v1.12.6.apk`
 - 日常更新：把本目录的 `index.html`、`assets/`、`play/`、`robots.txt`、`sitemap.xml` 推到 `main`，Pages 会自动重建；更新 APK 则新建 Release 或替换附件（版本号、站点按钮链接和蓝奏云镜像也要一起改）
 - 本次站点首次上线：2026-12-25
 - 2026-12-26：站点首屏、下载区、FAQ 与页脚加入蓝奏云镜像（提取码 `7zq2`）；GitHub Release 发布说明也同步加入镜像链接。
@@ -75,3 +75,4 @@ Android APK 有两种下载方式：
 - 2026-12-26：更新到 v1.12.3，标题页「起始场景」改成聚光卡片轮播（参考夏夏 AI 灵感动效库第 23 期「聚光人像轮播」的交互），三张场景卡用游戏自己的程序化纹理绘制；点侧卡 / 圆点 / 左右拖动 / ← → 键切换，选择会记住；标题页排版避开顶部按钮。蓝奏云镜像新链接提取码 `5vvm`。
 - 2026-12-26：更新到 v1.12.4，开始按钮换成胶囊按钮并加入黑洞过渡（按钮收缩 → 黑洞、吸积盘、旋入粒子 → 约 0.65 秒后进入走廊），新增独立音效；操作说明同步补充。蓝奏云镜像新链接提取码 `5prn`。
 - 2026-12-26：更新到 v1.12.5，新增启动片头「光标烟花聚字」：18 枚彩色指针、粒子聚成「别回头」标题、眼睛圆标与朱红小十字落款，约 2 秒后淡出进入标题/登录；新增启动音效。蓝奏云镜像新链接提取码 `a4b1`。
+- 2026-12-26：更新到 v1.12.6，新增 B4 废弃手术室（冷绿瓷砖、频闪无影灯、手术帘、血袋箱），每 500 m 换场（B3→B2→B1→B4 循环），标题页可直接选 B4 开局；启动动画整体加速约 1.25 倍；新增按钮按压反馈（金尘/音效/安卓震动）与隐藏层 B0 · 镜廊；结算页方向揭幕。APK 为加固后版本；蓝奏云镜像待更新。
