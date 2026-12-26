@@ -4,6 +4,7 @@
 
 - 网站地址：https://qyq2009.github.io/dont-look-back/
 - 下载 Android APK：https://github.com/qyq2009/dont-look-back/releases/tag/v1.11.0
+- 蓝奏云镜像（下载端免登录、不限速；提取码 `7zq2`）：https://wwaqq.lanzoum.com/imHUL4kthc2f
 - 当前游戏版本：v1.11.0（Android 7.0+，约 55 MB）
 
 ## 这是什么
@@ -29,10 +30,12 @@
 
 ## 下载
 
-Android APK 作为 GitHub Release 附件发布：
-<https://github.com/qyq2009/dont-look-back/releases/tag/v1.11.0>
+Android APK 有两种下载方式：
 
-镜像/更新时重新上传 Release 附件即可，站点下载按钮使用固定版本链接。
+- GitHub Release 附件（固定版本）：<https://github.com/qyq2009/dont-look-back/releases/tag/v1.11.0>
+- 蓝奏云镜像（下载端免登录、不限速；提取码 `7zq2`）：<https://wwaqq.lanzoum.com/imHUL4kthc2f>
+
+站点下载区同时提供 GitHub 与蓝奏云入口。更新 Release 附件时，如继续使用蓝奏云镜像，请重新上传 APK，并同步更新站点中的镜像链接与提取码。
 
 ## 许可与署名
 
@@ -50,5 +53,6 @@ Android APK 作为 GitHub Release 附件发布：
 - Pages 来源：`main` 分支，根目录 `/`，`.nojekyll` 关闭 Jekyll 处理
 - 管理员账号：GitHub `qyq2009`
 - APK：GitHub Release `v1.11.0` 附件 `dont-look-back-night-shift-run-v1.11.0.apk`
-- 日常更新：把本目录的 `index.html`、`assets/`、`robots.txt`、`sitemap.xml` 推到 `main`，Pages 会自动重建；更新 APK 则新建 Release 或替换附件（版本号和站点按钮链接要一起改）
+- 日常更新：把本目录的 `index.html`、`assets/`、`robots.txt`、`sitemap.xml` 推到 `main`，Pages 会自动重建；更新 APK 则新建 Release 或替换附件（版本号、站点按钮链接和蓝奏云镜像也要一起改）
 - 本次站点首次上线：2026-12-25
+- 2026-12-26：站点首屏、下载区、FAQ 与页脚加入蓝奏云镜像（提取码 `7zq2`）；GitHub Release 发布说明也同步加入镜像链接。
