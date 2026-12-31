@@ -79,11 +79,23 @@ if (/\/play\/?$/.test(location.pathname)) location.replace(location.pathname.rep
         <h1 class="nfTitle">NIGHTFALL</h1>
         <div class="nfSub">独立游戏 · 夜还很长</div>
         <p class="nfLead">一个人的游戏厂牌。先把夜晚讲完——<strong>《别回头 · 夜班跑酷》</strong>已上线，免费下载 Android APK，也可以在浏览器里直接开跑。</p>
-        <div class="nfCtas">
-          <a class="btn btnGold" href="game/index.html">进入《别回头》官网</a>
-          <a class="btn btnRed" href="play/index.html" target="_blank" rel="noopener">直接玩网页版</a>
-          <a class="btn btnGhost" href="#projects">看作品</a>
-        </div>
+        <nav class="nfEntries" aria-label="主要入口">
+          <a href="game/index.html">
+            <span class="no">01</span>
+            <span class="ttl">进入《别回头》官网</span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+          <a href="play/index.html" target="_blank" rel="noopener">
+            <span class="no">02</span>
+            <span class="ttl">直接玩网页版</span>
+            <span class="arr" aria-hidden="true">↗</span>
+          </a>
+          <a href="#projects">
+            <span class="no">03</span>
+            <span class="ttl">看作品</span>
+            <span class="arr" aria-hidden="true">↓</span>
+          </a>
+        </nav>
         <div class="heroMeta" style="margin-top:30px">
           <span><b>v1.12.10</b></span><span>Android 7.0+</span><span>电脑网页版</span><span>免费</span>
         </div>
@@ -113,9 +125,9 @@ if (/\/play\/?$/.test(location.pathname)) location.replace(location.pathname.rep
             <p>第一人称 3D 夜班无尽跑酷。B3 走廊、B2 停尸间、B1 旧锅炉房、B4 废弃手术室，每 500 米穿过一道钢闸门换场；它会一直跟在你身后，不着急。</p>
             <div class="nfCardMeta"><span>v1.12.10</span><span>Android APK</span><span>网页版</span><span>免费</span></div>
             <div class="nfCardActions">
-              <a class="btn btnGold" href="game/index.html">进入官网</a>
-              <a class="btn btnRed" href="play/index.html" target="_blank" rel="noopener">直接玩</a>
-              <a class="btn btnGhost" href="game/index.html#download">下载 APK</a>
+              <a href="game/index.html">进入官网 <span aria-hidden="true">→</span></a>
+              <a href="play/index.html" target="_blank" rel="noopener">直接玩 <span aria-hidden="true">↗</span></a>
+              <a href="game/index.html#download">下载 APK <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </article>
