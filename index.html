@@ -382,12 +382,16 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
 .devCard h3 { margin: 0 0 9px; font-family: var(--serif); color: #ece8db; font-size: 20px; }
 .devCard p { margin: 0; color: #a0afa8; font-size: 13px; line-height: 1.9; }
 .devCard code, .devRule code { color: var(--gold-soft); font-family: var(--mono); font-size: .92em; }
-.devExamples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-.devExample { display: flex; flex-direction: column; gap: 8px; min-height: 108px; border: 1px solid var(--line); padding: 16px; color: #e6e4db; transition: border-color .2s, background .2s; }
+.devExamples { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items:start; gap: 12px; margin-top: 18px; }
+.devExample summary { cursor:pointer; color:var(--gold); }
+.devExample summary span { display:block; margin-top:6px; }
+.devExample .devPromptHead { margin:14px 0 0; }
+.devExample .devPromptHead a { color:var(--gold-soft); font-size:13px; text-decoration:underline; }
+.devExamples .devExample:first-child { grid-column:auto; }
+.devExample[open] summary { margin-bottom:12px; }
 .devExample:hover { border-color: var(--gold); background: rgba(233, 192, 122, .05); }
 .devExample b { font-family: var(--serif); font-size: 17px; color: var(--gold-soft); }
 .devExample span { color: #85958c; font-size: 11px; line-height: 1.7; }
-.devExample small { margin-top: auto; color: var(--gold); font-family: var(--mono); font-size: 10px; }
 .devRule { margin-top: 28px; padding: 23px 25px; border-left: 2px solid var(--red-hot); background: rgba(5, 10, 8, .6); color: #aab8b0; font-size: 13px; line-height: 1.95; }
 .devRule strong { color: #f0e7d4; }
 .devRule p { margin: 0 0 9px; }
@@ -410,7 +414,7 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
 @media (max-width: 680px) {
   .devSteps, .devPromptGrid { grid-template-columns: 1fr; }
   .devCombo { margin-top: 14px; }
-  .devExamples { grid-template-columns: 1fr 1fr; }
+  .devExamples { grid-template-columns: minmax(0,1fr); }
   .devRule { padding: 18px 17px; }
   .devPrompt { padding: 15px; }
   .devPrompt:first-child { grid-column: auto; }
@@ -455,7 +459,7 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
       <p class="heroLead">夜班走廊。脚步声不止你一个。<br>跑下去，别撞上，也别总回头看它。</p>
       <div class="heroCtas">
         <a class="btn btnGold" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.10/dlb-v11210.apk" target="_blank" rel="noopener">下载 Android APK</a>
-        <a class="btn btnGhost" href="#developers">开发者文档 · 文件导入</a>
+        <a class="btn btnGhost" href="#developers">在线阅读开发者文档</a>
         <a class="btn btnGhost" href="play/" target="_blank" rel="noopener">电脑版（浏览器直接玩）</a>
         <a class="btn btnGhost" href="#film">看 15 秒开场短片</a>
       </div>
@@ -664,7 +668,7 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
           <p class="lead">下载 Android APK 或打开电脑网页版，今晚就上班。Android 7.0 或更高版本，免费。</p>
           <div class="downloadActions">
             <a class="btn btnGold" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.10/dlb-v11210.apk" target="_blank" rel="noopener">下载 Android APK</a>
-            <a class="btn btnGhost" href="#developers">开发者文档 · 自定义</a>
+            <a class="btn btnGhost" href="#developers">在线阅读开发者文档</a>
             <a class="btn btnGhost" href="play/" target="_blank" rel="noopener">电脑版（浏览器直接玩）</a>
             <a class="btn btnGhost" href="https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10" target="_blank" rel="noopener">查看发布页</a>
           </div>
@@ -705,15 +709,15 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
     <div class="container">
       <div class="sectionHead">
         <div class="kicker kickerDark">PLAYER WORKSHOP / JSON v1</div>
-        <h2>自己写一张<br><em>夜班地图。</em></h2>
-        <p class="lead">选一个 <code>.dlb</code> 或 <code>.json</code> 文件交给游戏。它按内容自动识别主题、地图、模组或组合包，先给你看名称和计分方式，确认后才应用。不用改文件名，也不用先选类型。</p>
+        <h2>开发者文档<br><em>主题、地图与模组</em></h2>
+        <p class="lead">在本页就能查规则、展开示例、复制配置和 AI 提示词，无需下载文档。想在游戏里试跑时，再将配置保存为 <code>.dlb</code> 或 <code>.json</code> 文件。</p>
       </div>
       <div class="devShell">
         <div class="devSteps">
           <article class="devCard">
             <span class="fcNo">01 / 导入</span>
             <h3>选文件，不用选类型</h3>
-            <p>下载示例后打开游戏标题页，进入「玩法说明 / 设置 → 导入文件」。安卓调用系统文件选择器，网页版使用浏览器文件选择；识别后点「确认应用」。取消或格式不对不会覆盖已有配置。</p>
+            <p>在游戏标题页打开「玩法说明 / 设置 → 导入文件」。选好文件后，游戏会自动识别主题、地图、模组或组合包。核对名称和计分方式，再点「确认应用」。取消或格式不对不会覆盖已有配置。</p>
           </article>
           <article class="devCard">
             <span class="fcNo">02 / 计分边界</span>
@@ -732,16 +736,53 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
           <p><strong>theme：</strong><code>accent</code> 为按钮边框与状态栏强调色，<code>panel</code> 为面板底色，<code>title</code> 为标题色。颜色用 <code>#RRGGBB</code>，建议深底亮字。</p>
           <p><strong>map：</strong><code>base</code> 可为 <code>B3</code>、<code>B2</code>、<code>B1</code>、<code>B4</code>，仍按原规则换区；<code>fog</code> 为雾色，<code>density</code> 为雾浓度 0.008–0.035。<code>rows</code> 是 1–64 行字符串数组，从 34 米起循环，替代随机障碍和道具。每行三位代表左中右：<code>.</code> 空道、<code>L</code> 跳过、<code>H</code> 滑过、<code>X</code> 封道；至少留一个点。<code>spacing</code> 为行距 10–30 米，默认 16，仅搭配 <code>rows</code> 使用。</p>
           <p><strong>mod：</strong><code>speed</code> 是跑速倍率 0.7–1.3，<code>jump</code> 是起跳速度倍率 0.8–1.2，默认均为 1。例如 <code>H.X</code> 表示左侧滑铲、中间畅通、右侧封闭。</p>
-          <p>禁止未知字段、脚本、外链和注释。新文件替换整份配置；想保留多个效果，请在一个文件同时写三项。</p>
+          <p>省略 <code>base</code> 时可在标题页选起点；省略 <code>rows</code> 时保留随机障碍和道具。建议从 16–20 米行距开始，避免让唯一的空道在左右两端连续跳变。</p>
+          <p>使用 UTF-8 编码，数字不加引号，不写尾逗号、注释、未知字段、脚本或外链。新文件替换整份配置，想同时使用多个效果，就把它们写在同一份文件里。</p>
         </div>
 
         <div class="devDownload">
-          <div class="sectionHead"><h3 style="margin:26px 0 0;color:#e9e5d6;font-family:var(--serif);font-size:23px">四份可导入示例</h3></div>
+          <div class="sectionHead"><h3 style="margin:26px 0 0;color:#e9e5d6;font-family:var(--serif);font-size:23px">在线示例 · 点开查看配置</h3></div>
           <div class="devExamples">
-            <a class="devExample" href="developers/examples/haiyan-yedeng.dlb" download><b>海盐夜灯</b><span>青绿与暖金配色，仅主题，正常计分。</span><small>下载 .dlb ↓</small></a>
-            <a class="devExample" href="developers/examples/binggui-xunluoxian.dlb" download><b>冰柜巡逻线</b><span>B2 起点，六排障碍循环。</span><small>下载 .dlb ↓</small></a>
-            <a class="devExample" href="developers/examples/mansu-gaotiao.dlb" download><b>慢速高跳</b><span>跑速 85%，起跳速度 112%。</span><small>下载 .dlb ↓</small></a>
-            <a class="devExample" href="developers/examples/wulan-lianxichang.dlb" download><b>雾蓝练习场</b><span>主题、地图、模组组合，第一次试导入。</span><small>下载 .dlb ↓</small></a>
+            <details class="devExample devPrompt">
+              <summary><b>海盐夜灯 · 主题</b><span>青绿与暖金配色，正常计分。</span></summary>
+              <pre id="sample-theme">{
+  "schema": 1, "name": "海盐夜灯",
+  "theme": {"accent":"#7AEAD4", "panel":"#082027", "title":"#FFE7A6"}
+}</pre>
+              <div class="devPromptHead"><button type="button" class="copyPrompt" data-copy="sample-theme">复制配置</button><a href="developers/examples/haiyan-yedeng.dlb" download>保存示例 .dlb</a></div>
+            </details>
+            <details class="devExample devPrompt">
+              <summary><b>冰柜巡逻线 · 地图</b><span>B2 起点，六排障碍循环，练习模式。</span></summary>
+              <pre id="sample-map">{
+  "schema": 1, "name": "冰柜巡逻线",
+  "map": {
+    "base":"B2", "fog":"#193244", "density":0.022,
+    "spacing":16, "rows":[".L.","H.X","..L","XH.","...",".XL"]
+  }
+}</pre>
+              <div class="devPromptHead"><button type="button" class="copyPrompt" data-copy="sample-map">复制配置</button><a href="developers/examples/binggui-xunluoxian.dlb" download>保存示例 .dlb</a></div>
+            </details>
+            <details class="devExample devPrompt">
+              <summary><b>慢速高跳 · 模组</b><span>跑速 85%，起跳速度 112%，练习模式。</span></summary>
+              <pre id="sample-mod">{
+  "schema": 1, "name": "慢速高跳",
+  "mod": {"speed":0.85, "jump":1.12}
+}</pre>
+              <div class="devPromptHead"><button type="button" class="copyPrompt" data-copy="sample-mod">复制配置</button><a href="developers/examples/mansu-gaotiao.dlb" download>保存示例 .dlb</a></div>
+            </details>
+            <details class="devExample devPrompt">
+              <summary><b>雾蓝练习场 · 组合包</b><span>同时应用主题、地图与模组，练习模式。</span></summary>
+              <pre id="combo-example-web">{
+  "schema": 1, "name": "雾蓝练习场",
+  "theme": {"accent":"#7AEAD4", "panel":"#082027", "title":"#FFE7A6"},
+  "map": {
+    "base":"B2", "fog":"#193244", "density":0.022,
+    "spacing":16, "rows":[".L.","H.X","..L","XH.","...",".XL"]
+  },
+  "mod": {"speed":0.85, "jump":1.12}
+}</pre>
+              <div class="devPromptHead"><button type="button" class="copyPrompt" data-copy="combo-example-web">复制配置</button><a href="developers/examples/wulan-lianxichang.dlb" download>保存示例 .dlb</a></div>
+            </details>
           </div>
         </div>
 
@@ -769,41 +810,12 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
           </article>
         </div>
         <article class="devPrompt devCombo">
-          <div class="devPromptHead"><h3>组合包 · 完整示例与提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-combo-web">复制提示词</button></div>
-          <h4>雾蓝练习场 · 完整 .dlb 内容</h4>
-          <pre id="combo-example-web">{
-  "schema": 1,
-  "name": "雾蓝练习场",
-  "theme": {
-    "accent": "#7AEAD4",
-    "panel": "#082027",
-    "title": "#FFE7A6"
-  },
-  "map": {
-    "base": "B2",
-    "fog": "#193244",
-    "density": 0.022,
-    "spacing": 16,
-    "rows": [
-      ".L.",
-      "H.X",
-      "..L",
-      "XH.",
-      "...",
-      ".XL"
-    ]
-  },
-  "mod": {
-    "speed": 0.85,
-    "jump": 1.12
-  }
-}</pre>
-          <h4>发给 AI 的提示词</h4>
-          <pre id="prompt-combo-web">请根据上面的完整组合包制作原创《别回头》创作包，保留字段结构和数据类型，提供可下载的 UTF-8 纯 JSON 文件，后缀 .dlb，不加注释、脚本、外部资源或其他字段。使用名字“灯下回廊”，改成金色点缀的暗色界面，从 B4 开始，每排必须有空道，跑速倍率 0.9、起跳速度倍率 1。只提供文件。</pre>
-          <p>这段提示词对应上面的组合包示例。你自己的文件只需保留 schema、name 以及至少一个 theme / map / mod，不能添加额外字段。</p>
+          <div class="devPromptHead"><h3>组合包 · 提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-combo-web">复制提示词</button></div>
+          <pre id="prompt-combo-web">请为《别回头》制作名为“灯下回廊”的 .dlb 组合包。只输出 UTF-8 纯 JSON，不加注释、脚本、外部资源或其他字段。按以下结构制作金色点缀的暗色界面，从 B4 开始，跑速倍率 0.9、起跳速度倍率 1。设计六排障碍，每排按左中右写三个字符（. 空道、L 跳过、H 滑过、X 封道），每排至少一个点。
+格式参考：{"schema":1,"name":"灯下回廊","theme":{"accent":"#EDC779","panel":"#12201D","title":"#FFF1CD"},"map":{"base":"B4","spacing":18,"rows":[".L.","H.X","..L","XH.","...",".XL"]},"mod":{"speed":0.9,"jump":1}}</pre>
         </article>
         <div class="devFoot">
-          <p>文档也已内置在游戏设置中，支持一键复制；这里提供同样内容，方便先把文件下到手机或电脑。完整的组合包结构、字段说明和 AI 提示词可查看 <a href="https://github.com/qyq2009/dont-look-back/blob/main/developers/README.md" target="_blank" rel="noopener">开发者文档</a>。</p>
+          <p>游戏内也能阅读：标题页 → 玩法说明 / 设置 → 开发者文档。</p>
           <p>当前游戏版本 <strong>v1.12.10</strong>。仅主题正常计分；地图、雾效、行布局或模组影响玩法时，本局按练习模式记录。</p>
         </div>
       </div>
@@ -892,10 +904,12 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
 </footer>
 <script>
 document.querySelectorAll('.copyPrompt').forEach(function(button){
+  var label = button.textContent, timer;
+  button.setAttribute('aria-live', 'polite');
   button.addEventListener('click', async function(){
     var pre = document.getElementById(button.getAttribute('data-copy'));
     if(!pre) return;
-    var label = button.textContent;
+    clearTimeout(timer);
     try {
       await navigator.clipboard.writeText(pre.textContent);
     } catch (error) {
@@ -909,7 +923,7 @@ document.querySelectorAll('.copyPrompt').forEach(function(button){
       if(!copied){ button.textContent = '已选中，请长按复制'; return; }
     }
     button.textContent = '已复制';
-    setTimeout(function(){ button.textContent = label; }, 1800);
+    timer = setTimeout(function(){ button.textContent = label; }, 1800);
   });
 });
 </script>
