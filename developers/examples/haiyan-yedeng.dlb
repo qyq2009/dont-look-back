@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "name": "海盐夜灯",
+  "theme": {
+    "accent": "#7AEAD4",
+    "panel": "#082027",
+    "title": "#FFE7A6"
+  }
+}

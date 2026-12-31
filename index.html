@@ -374,6 +374,48 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* ---------- player workshop ---------- */
+.devShell { margin-top: 40px; }
+.devSteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.devCard { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(17, 30, 25, .82), rgba(7, 13, 10, .82)); padding: 22px; }
+.devCard .fcNo { display: block; margin-bottom: 12px; font-family: var(--mono); color: var(--gold); font-size: 10px; letter-spacing: .17em; }
+.devCard h3 { margin: 0 0 9px; font-family: var(--serif); color: #ece8db; font-size: 20px; }
+.devCard p { margin: 0; color: #a0afa8; font-size: 13px; line-height: 1.9; }
+.devCard code, .devRule code { color: var(--gold-soft); font-family: var(--mono); font-size: .92em; }
+.devExamples { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+.devExample { display: flex; flex-direction: column; gap: 8px; min-height: 108px; border: 1px solid var(--line); padding: 16px; color: #e6e4db; transition: border-color .2s, background .2s; }
+.devExample:hover { border-color: var(--gold); background: rgba(233, 192, 122, .05); }
+.devExample b { font-family: var(--serif); font-size: 17px; color: var(--gold-soft); }
+.devExample span { color: #85958c; font-size: 11px; line-height: 1.7; }
+.devExample small { margin-top: auto; color: var(--gold); font-family: var(--mono); font-size: 10px; }
+.devRule { margin-top: 28px; padding: 23px 25px; border-left: 2px solid var(--red-hot); background: rgba(5, 10, 8, .6); color: #aab8b0; font-size: 13px; line-height: 1.95; }
+.devRule strong { color: #f0e7d4; }
+.devRule p { margin: 0 0 9px; }
+.devRule p:last-child { margin-bottom: 0; }
+.devPromptGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.devPrompt { min-width: 0; border: 1px solid var(--line); background: #060c09; padding: 20px; }
+.devPrompt:first-child { grid-column: 1 / -1; }
+.devPromptHead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.devPromptHead h3 { margin: 0; color: #ece8db; font-family: var(--serif); font-size: 19px; }
+.copyPrompt { cursor: pointer; border: 1px solid rgba(233, 192, 122, .42); border-radius: 0; background: rgba(233, 192, 122, .06); color: var(--gold-soft); padding: 8px 13px; font: 600 11px/1.4 var(--sans); letter-spacing: .08em; min-height: 38px; }
+.copyPrompt:hover { background: rgba(233, 192, 122, .14); }
+.copyPrompt:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.devPrompt pre { margin: 0; padding: 14px 15px; border: 1px solid var(--line-soft); background: #040907; color: #c9d6ce; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.85 var(--mono); user-select: text; -webkit-user-select: text; }
+.devCombo { margin-top: 16px; }
+.devCombo h4 { margin: 15px 0 8px; color: #b7c5bd; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; }
+.devCombo h4:first-of-type { margin-top: 0; }
+.devPrompt p { margin: 10px 0 0; color: #788a80; font-size: 11px; line-height: 1.8; }
+.devFoot { margin-top: 17px; color: #7d9186; font-size: 12px; line-height: 1.9; }
+.devFoot a { color: var(--gold-soft); border-bottom: 1px solid rgba(233, 192, 122, .3); }
+@media (max-width: 680px) {
+  .devSteps, .devPromptGrid { grid-template-columns: 1fr; }
+  .devCombo { margin-top: 14px; }
+  .devExamples { grid-template-columns: 1fr 1fr; }
+  .devRule { padding: 18px 17px; }
+  .devPrompt { padding: 15px; }
+  .devPrompt:first-child { grid-column: auto; }
+  .devPrompt pre { font-size: 11.5px; }
+}
 </style>
 </head>
 <body>
@@ -391,10 +433,11 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
       <a href="#film">短片</a>
       <a href="#gallery">画面</a>
       <a href="#howto">操作</a>
+      <a href="#developers">开发者</a>
       <a href="#download">下载</a>
       <a href="play/" target="_blank" rel="noopener">电脑版</a>
     </nav>
-    <a class="navCta" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.8/dont-look-back-night-shift-run-v1.12.8.apk" target="_blank" rel="noopener">下载 APK</a>
+    <a class="navCta" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.10/dlb-v11210.apk" target="_blank" rel="noopener">下载 APK</a>
   </div>
 </header>
 
@@ -411,13 +454,13 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
       <div class="heroSubEn">NIGHT SHIFT RUN</div>
       <p class="heroLead">夜班走廊。脚步声不止你一个。<br>跑下去，别撞上，也别总回头看它。</p>
       <div class="heroCtas">
-        <a class="btn btnGold" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.8/dont-look-back-night-shift-run-v1.12.8.apk" target="_blank" rel="noopener">下载 Android APK</a>
-        <a class="btn btnGhost" href="https://wwaqq.lanzoum.com/iMTzW4kx39ni" target="_blank" rel="noopener">蓝奏云镜像（免登录 · 提取码 eqjm）</a>
+        <a class="btn btnGold" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.10/dlb-v11210.apk" target="_blank" rel="noopener">下载 Android APK</a>
+        <a class="btn btnGhost" href="#developers">开发者文档 · 文件导入</a>
         <a class="btn btnGhost" href="play/" target="_blank" rel="noopener">电脑版（浏览器直接玩）</a>
         <a class="btn btnGhost" href="#film">看 15 秒开场短片</a>
       </div>
       <div class="heroMeta">
-        <span><b>v1.12.8</b></span>
+        <span><b>v1.12.10</b></span>
         <span>Android 7.0+</span>
         <span>约 65 MB</span>
         <span>免费下载</span>
@@ -428,8 +471,8 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
 
   <div class="statsStrip" aria-label="游戏数据">
     <div class="statsGrid container">
-      <div class="stat"><strong>1000<small>m</small></strong><span>一道钢闸门换场</span></div>
-      <div class="stat"><strong>B3 <small>→</small> B2 <small>→</small> B1</strong><span>走廊 / 停尸间 / 旧锅炉房</span></div>
+      <div class="stat"><strong>500<small>m</small></strong><span>一道钢闸门换场</span></div>
+      <div class="stat"><strong>B3 <small>→</small> B2 <small>→</small> B1 <small>→</small> B4</strong><span>走廊 / 停尸间 / 旧锅炉房 / 手术室</span></div>
       <div class="stat"><strong>3<small>种</small></strong><span>道具与急救包</span></div>
       <div class="stat"><strong>∞</strong><span>没有终点</span></div>
     </div>
@@ -440,13 +483,13 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
       <div class="sectionHead">
         <div class="kicker kickerDark">NIGHT SHIFT RULES</div>
         <h2>夜班没有终点，<br>只有下一道门。</h2>
-        <p class="lead">跑得越久，钢闸门后的空气就越冷。B3 走廊、B2 停尸间、B1 旧锅炉房、B4 废弃手术室，每 1000 米换一次场；它会一直跟在身后，不着急。</p>
+        <p class="lead">跑得越久，钢闸门后的空气就越冷。B3 走廊、B2 停尸间、B1 旧锅炉房、B4 废弃手术室，每 500 米换一次场；它会一直跟在身后，不着急。</p>
       </div>
       <div class="featureGrid">
         <article class="featureCard">
           <span class="fcNo">01 / 换场</span>
-          <h3>1000 米换一次气</h3>
-          <p>穿过钢闸门，冷雾与闪光之后，B3 走廊切换成 B2 停尸间，再切换成 B1 旧锅炉房。担架、风管和路障的夜班结束，尸袋、吊链、冷藏柜接上，接着是横倒的煤车、低垂蒸汽管和喷汽安全阀。没有终点。</p>
+          <h3>500 米换一次气</h3>
+          <p>穿过钢闸门，冷雾与闪光之后，B3 走廊切换成 B2 停尸间，再切换成 B1 旧锅炉房和 B4 废弃手术室。尸袋、吊链、煤车、低垂蒸汽管、手术帘和无影灯轮番接班。没有终点。</p>
         </article>
         <article class="featureCard">
           <span class="fcNo">02 / 追逐</span>
@@ -541,7 +584,7 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
           <figcaption><b>别回头</b>它已经在你身后</figcaption>
         </figure>
       </div>
-      <p class="sectionFoot">画面为开场短片静帧；游戏内是实时生成、可操作的 3D 场景。B2 停尸间和 B1 旧锅炉房没有在这组画面里，进入游戏后每 1000 米能看到它们。</p>
+      <p class="sectionFoot">画面为开场短片静帧；游戏内是实时生成、可操作的 3D 场景。四个正式场景每 500 米轮换一次。</p>
     </div>
   </section>
 
@@ -576,7 +619,7 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
           </dl>
         </div>
       </div>
-      <div class="controlNote">游戏启动时会先播纸面片头：18 枚彩色鼠标指针炸成粒子，聚成「别回头」三个字，再落下朱红小十字和「NIGHT SHIFT RUN」。标题页的「起始场景」是聚光卡片轮播：点两侧卡片、点圆点、左右拖动或按 ← →，选中的 B3 走廊、B2 停尸间或 B1 旧锅炉房会滑到中央并放大；选择会记住。不选也没关系，每 1000 米都会自动换场。按下「开始逃跑」时，按钮会先收缩，下方长出一颗带吸积盘和旋入星尘的黑洞，再进入走廊。手机建议横屏，戴耳机。</div>
+      <div class="controlNote">v1.12.10 打开后直接进入标题或登录，不播启动聚字动画。标题页的「起始场景」是聚光卡片轮播：点两侧卡片、点圆点、左右拖动或按 ← →，B3 走廊、B2 停尸间、B1 旧锅炉房、B4 废弃手术室会滑到中央并放大；选择会记住。不选也没关系，每 500 米都会自动换场。按下「开始逃跑」时，按钮先收缩，下方长出带吸积盘和旋入星尘的黑洞，再进入走廊。手机建议横屏，戴耳机。</div>
     </div>
   </section>
 
@@ -620,13 +663,13 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
           <h2>出口在这边。</h2>
           <p class="lead">下载 Android APK 或打开电脑网页版，今晚就上班。Android 7.0 或更高版本，免费。</p>
           <div class="downloadActions">
-            <a class="btn btnGold" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.8/dont-look-back-night-shift-run-v1.12.8.apk" target="_blank" rel="noopener">下载 Android APK</a>
-            <a class="btn btnGhost" href="https://wwaqq.lanzoum.com/iMTzW4kx39ni" target="_blank" rel="noopener">蓝奏云镜像（免登录 · 提取码 eqjm）</a>
+            <a class="btn btnGold" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.10/dlb-v11210.apk" target="_blank" rel="noopener">下载 Android APK</a>
+            <a class="btn btnGhost" href="#developers">开发者文档 · 自定义</a>
             <a class="btn btnGhost" href="play/" target="_blank" rel="noopener">电脑版（浏览器直接玩）</a>
-            <a class="btn btnGhost" href="https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.8" target="_blank" rel="noopener">查看发布页</a>
+            <a class="btn btnGhost" href="https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10" target="_blank" rel="noopener">查看发布页</a>
           </div>
           <div class="downloadMeta">
-            <span><b>v1.12.8</b></span>
+            <span><b>v1.12.10</b></span>
             <span>约 65 MB</span>
             <span>Android 7.0+</span>
             <span>免费</span>
@@ -643,17 +686,126 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
           </div>
           <ul>
             <li>APK 约 65 MB，Android 7.0 或更高版本</li>
-            <li>蓝奏云镜像：下载免登录、不限速（提取码 eqjm）</li>
+            <li>新版文档内置在设置中，可从 .dlb 或 .json 自动识别配置</li>
             <li>电脑版：浏览器直接玩，免安装，共用排行榜</li>
             <li>首次进入游戏需邮箱注册并接收验证码</li>
-            <li>启动时先播光标烟花聚字片头，再进入标题 / 登录</li>
+            <li>打开直接进入标题 / 登录，按下开始仍有黑洞过渡</li>
             <li>首次登录后会播放 15 秒开场短片</li>
             <li>公告与更新在标题页内提示，更新按钮不自动安装</li>
             <li>排行榜 / 投稿需要联网，跑酷可离线</li>
             <li>手机横屏游玩，建议戴耳机</li>
           </ul>
-          <a class="releaseLink" href="https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.8" target="_blank" rel="noopener">GitHub Releases — v1.12.8 ↗</a>
+          <a class="releaseLink" href="https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10" target="_blank" rel="noopener">GitHub Releases — v1.12.10 ↗</a>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sectionTint" id="developers">
+    <div class="container">
+      <div class="sectionHead">
+        <div class="kicker kickerDark">PLAYER WORKSHOP / JSON v1</div>
+        <h2>自己写一张<br><em>夜班地图。</em></h2>
+        <p class="lead">选一个 <code>.dlb</code> 或 <code>.json</code> 文件交给游戏。它按内容自动识别主题、地图、模组或组合包，先给你看名称和计分方式，确认后才应用。不用改文件名，也不用先选类型。</p>
+      </div>
+      <div class="devShell">
+        <div class="devSteps">
+          <article class="devCard">
+            <span class="fcNo">01 / 导入</span>
+            <h3>选文件，不用选类型</h3>
+            <p>下载示例后打开游戏标题页，进入「玩法说明 / 设置 → 导入文件」。安卓调用系统文件选择器，网页版使用浏览器文件选择；识别后点「确认应用」。取消或格式不对不会覆盖已有配置。</p>
+          </article>
+          <article class="devCard">
+            <span class="fcNo">02 / 计分边界</span>
+            <h3>练习不碰正式成绩</h3>
+            <p>仅换界面主题仍正常计分。含 <code>map</code> 或 <code>mod</code> 就是练习模式，不写排行榜、个人最佳、生涯和成就。每个设备保存一份配置，不上传云端；暂停时只可查看，回到标题页才能应用或恢复默认。</p>
+          </article>
+          <article class="devCard">
+            <span class="fcNo">03 / 给 AI</span>
+            <h3>复制提示词，再补创意</h3>
+            <p>复制下方对应提示词，加上你想要的灯色、起点或难度，让 AI 输出 UTF-8 的 <code>.dlb</code> 文件。只接受纯 JSON，不给代码执行，不加载外部脚本、图片或模型。</p>
+          </article>
+        </div>
+
+        <div class="devRule">
+          <p><strong>文件规则：</strong><code>.dlb</code> 是纯文本 JSON，不是压缩包。上限 32 KB、8192 个字符；一个对象，<code>schema</code> 必须是数字 <code>1</code>，<code>name</code> 限 1–24 个中英文、数字、空格或半角短横线；再提供非空 <code>theme</code>、<code>map</code>、<code>mod</code> 至少一项。</p>
+          <p><strong>theme：</strong><code>accent</code> 为按钮边框与状态栏强调色，<code>panel</code> 为面板底色，<code>title</code> 为标题色。颜色用 <code>#RRGGBB</code>，建议深底亮字。</p>
+          <p><strong>map：</strong><code>base</code> 可为 <code>B3</code>、<code>B2</code>、<code>B1</code>、<code>B4</code>，仍按原规则换区；<code>fog</code> 为雾色，<code>density</code> 为雾浓度 0.008–0.035。<code>rows</code> 是 1–64 行字符串数组，从 34 米起循环，替代随机障碍和道具。每行三位代表左中右：<code>.</code> 空道、<code>L</code> 跳过、<code>H</code> 滑过、<code>X</code> 封道；至少留一个点。<code>spacing</code> 为行距 10–30 米，默认 16，仅搭配 <code>rows</code> 使用。</p>
+          <p><strong>mod：</strong><code>speed</code> 是跑速倍率 0.7–1.3，<code>jump</code> 是起跳速度倍率 0.8–1.2，默认均为 1。例如 <code>H.X</code> 表示左侧滑铲、中间畅通、右侧封闭。</p>
+          <p>禁止未知字段、脚本、外链和注释。新文件替换整份配置；想保留多个效果，请在一个文件同时写三项。</p>
+        </div>
+
+        <div class="devDownload">
+          <div class="sectionHead"><h3 style="margin:26px 0 0;color:#e9e5d6;font-family:var(--serif);font-size:23px">四份可导入示例</h3></div>
+          <div class="devExamples">
+            <a class="devExample" href="developers/examples/haiyan-yedeng.dlb" download><b>海盐夜灯</b><span>青绿与暖金配色，仅主题，正常计分。</span><small>下载 .dlb ↓</small></a>
+            <a class="devExample" href="developers/examples/binggui-xunluoxian.dlb" download><b>冰柜巡逻线</b><span>B2 起点，六排障碍循环。</span><small>下载 .dlb ↓</small></a>
+            <a class="devExample" href="developers/examples/mansu-gaotiao.dlb" download><b>慢速高跳</b><span>跑速 85%，起跳速度 112%。</span><small>下载 .dlb ↓</small></a>
+            <a class="devExample" href="developers/examples/wulan-lianxichang.dlb" download><b>雾蓝练习场</b><span>主题、地图、模组组合，第一次试导入。</span><small>下载 .dlb ↓</small></a>
+          </div>
+        </div>
+
+        <div class="devPromptGrid">
+          <article class="devPrompt">
+            <div class="devPromptHead"><h3>配色主题 · 提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-theme-web">复制提示词</button></div>
+            <pre id="prompt-theme-web">为《别回头》制作一个原创配色主题，提供可直接下载导入的 .dlb 文件（UTF-8 纯 JSON，不压缩，最多 8192 字符），也可用 .json。不能给文件时只输出 JSON，不加注释或 Markdown。仅含 schema（固定数字 1）、name（1–24 个中英文、数字、空格或短横线）和非空 theme 对象。不要脚本、外链或其他字段。theme：accent 为按钮边框和状态栏强调色，panel 为面板底色，title 为标题色。颜色用 #RRGGBB，建议深底亮字。
+格式参考：{&quot;schema&quot;:1,&quot;name&quot;:&quot;海盐夜灯&quot;,&quot;theme&quot;:{&quot;accent&quot;:&quot;#7AEAD4&quot;,&quot;panel&quot;:&quot;#082027&quot;,&quot;title&quot;:&quot;#FFE7A6&quot;}}
+我的创意：</pre>
+            <p>在末尾加一句想法，例如：海盐青绿点缀，标题用暖金色，面板保持深色。</p>
+          </article>
+          <article class="devPrompt">
+            <div class="devPromptHead"><h3>地图变体 · 提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-map-web">复制提示词</button></div>
+            <pre id="prompt-map-web">为《别回头》制作一个原创地图变体，提供可直接下载导入的 .dlb 文件（UTF-8 纯 JSON，不压缩，最多 8192 字符），也可用 .json。不能给文件时只输出 JSON，不加注释或 Markdown。仅含 schema（固定数字 1）、name（1–24 个中英文、数字、空格或短横线）和非空 map 对象。不要脚本、外链或其他字段。map：base 指定起点 B3 走廊、B2 停尸间、B1 旧锅炉房或 B4 手术室，仍按原规则换区。fog 为 #RRGGBB 雾色，density 为雾浓度 0.008–0.035。rows 为 1–64 行的字符串数组，从 34 米开始循环，替代随机障碍和道具。每行左中右共 3 位：. 空道、L 跳过、H 滑过、X 封道，至少一个点。spacing 为行距 10–30 米，默认 16，仅搭配 rows 使用。
+格式参考：{&quot;schema&quot;:1,&quot;name&quot;:&quot;冰柜巡逻线&quot;,&quot;map&quot;:{&quot;base&quot;:&quot;B2&quot;,&quot;fog&quot;:&quot;#193244&quot;,&quot;density&quot;:0.022,&quot;spacing&quot;:16,&quot;rows&quot;:[&quot;.L.&quot;,&quot;H.X&quot;,&quot;..L&quot;,&quot;XH.&quot;,&quot;...&quot;,&quot;.XL&quot;]}}
+我的创意：</pre>
+            <p>在末尾加一句想法，例如：从旧锅炉房开始，做八排交替的跨道、滑铲与跳越，每排都留空道。</p>
+          </article>
+          <article class="devPrompt">
+            <div class="devPromptHead"><h3>玩法模组 · 提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-mod-web">复制提示词</button></div>
+            <pre id="prompt-mod-web">为《别回头》制作一个原创玩法模组，提供可直接下载导入的 .dlb 文件（UTF-8 纯 JSON，不压缩，最多 8192 字符），也可用 .json。不能给文件时只输出 JSON，不加注释或 Markdown。仅含 schema（固定数字 1）、name（1–24 个中英文、数字、空格或短横线）和非空 mod 对象。不要脚本、外链或其他字段。mod：speed 是跑速倍率 0.7–1.3，jump 是起跳速度倍率 0.8–1.2，默认均为 1。
+格式参考：{&quot;schema&quot;:1,&quot;name&quot;:&quot;慢速高跳&quot;,&quot;mod&quot;:{&quot;speed&quot;:0.85,&quot;jump&quot;:1.12}}
+我的创意：</pre>
+            <p>在末尾加一句想法，例如：跑速倍率 0.85，起跳速度倍率 1.12，做一个慢速高跳练习。</p>
+          </article>
+        </div>
+        <article class="devPrompt devCombo">
+          <div class="devPromptHead"><h3>组合包 · 完整示例与提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-combo-web">复制提示词</button></div>
+          <h4>雾蓝练习场 · 完整 .dlb 内容</h4>
+          <pre id="combo-example-web">{
+  "schema": 1,
+  "name": "雾蓝练习场",
+  "theme": {
+    "accent": "#7AEAD4",
+    "panel": "#082027",
+    "title": "#FFE7A6"
+  },
+  "map": {
+    "base": "B2",
+    "fog": "#193244",
+    "density": 0.022,
+    "spacing": 16,
+    "rows": [
+      ".L.",
+      "H.X",
+      "..L",
+      "XH.",
+      "...",
+      ".XL"
+    ]
+  },
+  "mod": {
+    "speed": 0.85,
+    "jump": 1.12
+  }
+}</pre>
+          <h4>发给 AI 的提示词</h4>
+          <pre id="prompt-combo-web">请根据上面的完整组合包制作原创《别回头》创作包，保留字段结构和数据类型，提供可下载的 UTF-8 纯 JSON 文件，后缀 .dlb，不加注释、脚本、外部资源或其他字段。使用名字“灯下回廊”，改成金色点缀的暗色界面，从 B4 开始，每排必须有空道，跑速倍率 0.9、起跳速度倍率 1。只提供文件。</pre>
+          <p>这段提示词对应上面的组合包示例。你自己的文件只需保留 schema、name 以及至少一个 theme / map / mod，不能添加额外字段。</p>
+        </article>
+        <div class="devFoot">
+          <p>文档也已内置在游戏设置中，支持一键复制；这里提供同样内容，方便先把文件下到手机或电脑。完整的组合包结构、字段说明和 AI 提示词可查看 <a href="https://github.com/qyq2009/dont-look-back/blob/main/developers/README.md" target="_blank" rel="noopener">开发者文档</a>。</p>
+          <p>当前游戏版本 <strong>v1.12.10</strong>。仅主题正常计分；地图、雾效、行布局或模组影响玩法时，本局按练习模式记录。</p>
+        </div>
       </div>
     </div>
   </section>
@@ -687,7 +839,7 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
         </details>
         <details class="faqItem">
           <summary>游戏里的公告和新版本怎么提示？</summary>
-          <p>标题页右上角有「公告」按钮，新公告会自动弹出。公告正文里的 https:// 链接可以直接点开（Android 用系统浏览器，电脑网页版打开新标签页）。公告如果带有更高的版本号和下载页，里面会出现「更新到 vX」按钮：同样只打开下载页，不会自动下载或安装。当前版本是 v1.12.8。</p>
+          <p>标题页右上角有「公告」按钮，新公告会自动弹出。设置中还有「检查更新」，启动时也会在后台检查。公告正文里的 https:// 链接可以直接点开（Android 用系统浏览器，电脑网页版打开新标签页）。同一版本的国内下载链接会排在备用链接前面，没有新版时不提示下载，更新只会打开外部页面，不会自动下载或安装。当前版本是 v1.12.10。</p>
         </details>
         <details class="faqItem">
           <summary>吓人吗？适合谁？</summary>
@@ -695,7 +847,7 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
         </details>
         <details class="faqItem">
           <summary>APK 怎么安装？</summary>
-          <p>下载完成后用文件管理器打开，按 Android 提示允许「安装未知应用」即可。安装包可从蓝奏云镜像（提取码 eqjm）或本项目的 GitHub Releases 获取，版本号为 v1.12.8。</p>
+          <p>下载完成后用文件管理器打开，按 Android 提示允许「安装未知应用」即可。安装包可从本项目的 GitHub Releases 获取，版本号为 v1.12.10，沿用原签名。请通过页面上的新版链接下载；尚未提供新版国内镜像，旧版蓝奏云链接不会用来安装这个版本。</p>
         </details>
       </div>
     </div>
@@ -713,8 +865,8 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
         <a href="#top">回到顶部</a>
         <a href="#download">下载</a>
         <a href="play/" target="_blank" rel="noopener">电脑版</a>
-        <a href="https://wwaqq.lanzoum.com/iMTzW4kx39ni" target="_blank" rel="noopener">蓝奏云镜像（提取码 eqjm）</a>
-        <a href="https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.8" target="_blank" rel="noopener">GitHub Releases</a>
+        <a href="#developers">开发者文档</a>
+        <a href="https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10" target="_blank" rel="noopener">GitHub Releases</a>
         <a href="https://github.com/qyq2009/dont-look-back" target="_blank" rel="noopener">GitHub 仓库</a>
       </nav>
     </div>
@@ -734,9 +886,32 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
     </div>
     <div class="footerWarn">
       <strong>内容提示：</strong>含惊悚、追逐、闪烁灯光与突然出现的画面，建议 16 岁以上；光敏性癫痫患者请谨慎游玩。<br>
-      © 2026 Parallax · 别回头 / Night Shift Run · v1.12.8
+      © 2026 Parallax · 别回头 / Night Shift Run · v1.12.10
     </div>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.copyPrompt').forEach(function(button){
+  button.addEventListener('click', async function(){
+    var pre = document.getElementById(button.getAttribute('data-copy'));
+    if(!pre) return;
+    var label = button.textContent;
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+    } catch (error) {
+      var selection = window.getSelection();
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      var copied = false;
+      try { copied = document.execCommand('copy'); } catch (ignored) {}
+      if(!copied){ button.textContent = '已选中，请长按复制'; return; }
+    }
+    button.textContent = '已复制';
+    setTimeout(function(){ button.textContent = label; }, 1800);
+  });
+});
+</script>
 </body>
 </html>
