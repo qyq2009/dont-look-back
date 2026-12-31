@@ -3,871 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#050807">
-<title>别回头 · 夜班跑酷 — 第一人称 3D 夜班无尽跑酷 | Android APK · 电脑网页版</title>
+<meta name="theme-color" content="#05090b">
+<title>NIGHTFALL — 独立游戏 · 别回头 / 夜班跑酷</title>
 <script>
-/* Altare 的静态服务默认以单页应用方式兜底；访问旧入口 /play/ 时转到真实游戏文件。GitHub Pages 下不会触发。 */
+/* Altare 静态托管会把 /play/ 兜底成首页；GitHub Pages 下不会触发。 */
 if (/\/play\/?$/.test(location.pathname)) location.replace(location.pathname.replace(/\/?$/, '') + '/index.html' + location.search + location.hash);
 </script>
-<meta name="description" content="《别回头》是一款第一人称 3D 无尽跑酷：B3 走廊、B2 停尸间、B1 旧锅炉房、B4 废弃手术室，每 500 米穿过一道钢闸门换场，它会一直追在你身后。回头能加分，也会让它靠近。免费下载 Android APK，也支持在电脑浏览器直接玩网页版。">
+<meta name="description" content="NIGHTFALL 是一个独立游戏项目。目前作品《别回头 · 夜班跑酷》：第一人称 3D 夜班无尽跑酷，免费下载 Android APK，电脑浏览器也能直接玩。">
 <meta name="color-scheme" content="dark">
-<link rel="canonical" href="https://qyq2009.github.io/dont-look-back/">
+<link rel="canonical" href="https://nightfall.dpdns.org/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="别回头 · 夜班跑酷">
-<meta property="og:title" content="别回头 · 夜班跑酷">
-<meta property="og:description" content="夜班走廊。脚步声不止你一个。跑下去，别撞上，也别总回头看它。">
-<meta property="og:url" content="https://qyq2009.github.io/dont-look-back/">
-<meta property="og:image" content="https://qyq2009.github.io/dont-look-back/assets/og.jpg">
+<meta property="og:site_name" content="NIGHTFALL">
+<meta property="og:title" content="NIGHTFALL — 独立游戏">
+<meta property="og:description" content="夜还很长。NIGHTFALL 的第一款作品《别回头 · 夜班跑酷》已上线，免费下载 Android APK，电脑浏览器也能直接玩。">
+<meta property="og:url" content="https://nightfall.dpdns.org/">
+<meta property="og:image" content="https://nightfall.dpdns.org/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="别回头 · 夜班跑酷">
-<meta name="twitter:description" content="第一人称 3D 夜班无尽跑酷。免费下载 Android APK，电脑网页版可直接玩。">
-<meta name="twitter:image" content="https://qyq2009.github.io/dont-look-back/assets/og.jpg">
+<meta name="twitter:title" content="NIGHTFALL — 独立游戏">
+<meta name="twitter:description" content="《别回头 · 夜班跑酷》已上线，免费下载 Android APK，电脑浏览器也能直接玩。">
+<meta name="twitter:image" content="https://nightfall.dpdns.org/assets/og.jpg">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preload" as="image" href="assets/hero.jpg" fetchpriority="high">
-<style>
-:root {
-  --bg: #050807;
-  --bg-2: #070c0a;
-  --panel: #0b1210;
-  --panel-2: #0e1815;
-  --ink: #ede9df;
-  --ink-2: #d3d5cf;
-  --muted: #93a29b;
-  --dim: #61736a;
-  --gold: #e9c07a;
-  --gold-soft: #f4dba9;
-  --red: #a52b22;
-  --red-hot: #e15742;
-  --line: rgba(188, 201, 191, .16);
-  --line-soft: rgba(188, 201, 191, .08);
-  --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
-  --sans: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --mono: "DejaVu Sans Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body {
-  margin: 0;
-  background:
-    radial-gradient(1000px 650px at 80% 10%, rgba(71, 18, 13, .16), transparent 70%),
-    radial-gradient(800px 600px at 8% 38%, rgba(39, 88, 72, .12), transparent 72%),
-    var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  -webkit-text-size-adjust: 100%;
-  overflow-x: hidden;
-}
-img, video { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-::selection { background: var(--red); color: #fff; }
-.container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-.skip-link {
-  position: absolute; left: 16px; top: -100px; z-index: 200;
-  background: var(--gold); color: #0b0e0c; padding: 9px 14px; font-size: 13px;
-}
-.skip-link:focus { top: 16px; }
-
-/* ---------- header ---------- */
-.siteHeader {
-  position: fixed; z-index: 80; inset: 0 0 auto 0;
-  background: linear-gradient(180deg, rgba(4, 8, 6, .95), rgba(4, 8, 6, .62));
-  border-bottom: 1px solid rgba(188, 201, 191, .12);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-.siteHeader::before {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(233, 192, 122, .5), transparent); opacity: .5;
-}
-.navWrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.logo { display: inline-flex; align-items: baseline; gap: 11px; flex: none; }
-.logoMark { font-family: var(--serif); font-weight: 900; font-size: 21px; letter-spacing: .18em; color: var(--ink); }
-.logoMark i { display: inline-block; width: 6px; height: 6px; margin: 0 7px 3px 0; border-radius: 50%; background: var(--red-hot); box-shadow: 0 0 10px rgba(225, 87, 66, .75); }
-.logoSub { font-family: var(--mono); font-size: 9px; letter-spacing: .24em; color: var(--dim); white-space: nowrap; }
-.navLinks { display: flex; align-items: center; gap: 25px; font-size: 12px; letter-spacing: .12em; color: #b2bdb6; }
-.navLinks a { position: relative; padding: 7px 0; transition: color .2s; }
-.navLinks a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 1px; height: 1px; background: var(--gold); transition: right .25s; }
-.navLinks a:hover { color: var(--ink); }
-.navLinks a:hover::after { right: 0; }
-.navCta {
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 10px 16px; border: 1px solid rgba(233, 192, 122, .6);
-  color: var(--gold-soft); font-size: 12px; letter-spacing: .14em; white-space: nowrap;
-  background: rgba(9, 15, 12, .4); transition: background .2s, color .2s, border-color .2s;
-}
-.navCta:hover { background: var(--gold); border-color: var(--gold); color: #100d09; }
-
-/* ---------- hero ---------- */
-.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; isolation: isolate; padding: 116px 24px 90px; text-align: center; }
-.heroMedia { position: absolute; inset: 0; z-index: -3; overflow: hidden; background: #030605; }
-.heroMedia img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; filter: saturate(.86) contrast(1.04) brightness(.9); animation: heroDrift 22s ease-in-out infinite alternate; }
-@keyframes heroDrift { from { transform: scale(1.025); } to { transform: scale(1.085); } }
-.heroShade {
-  position: absolute; inset: 0; z-index: -2;
-  background:
-    linear-gradient(180deg, rgba(2, 5, 4, .72) 0%, rgba(2, 5, 4, .31) 30%, rgba(2, 5, 4, .45) 64%, rgba(2, 5, 4, .94) 100%),
-    radial-gradient(900px 520px at 50% 42%, rgba(2, 6, 5, .16) 0%, rgba(2, 6, 5, .55) 58%, rgba(2, 5, 4, .9) 100%);
-}
-.heroShade::after {
-  content: ""; position: absolute; inset: 0; opacity: .18; mix-blend-mode: screen;
-  background: radial-gradient(ellipse at 65% 38%, rgba(173, 39, 25, .52), transparent 53%);
-}
-.heroInner { position: relative; max-width: 980px; margin: 0 auto; }
-.kicker {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
-  font-family: var(--mono); font-size: 10px; letter-spacing: .27em; text-transform: uppercase;
-  color: #aab6af; line-height: 1.8;
-}
-.kicker::before { content: ""; display: inline-block; width: 23px; height: 1px; background: var(--red); }
-.kicker .pulse { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--red-hot); box-shadow: 0 0 12px rgba(225, 87, 66, .9); animation: pulse 2.8s ease-in-out infinite; margin-right: 3px; }
-@keyframes pulse { 0%, 100% { opacity: .42; transform: scale(.86); } 50% { opacity: 1; transform: scale(1.12); } }
-.hero h1 {
-  margin: 24px 0 0; font-family: var(--serif); font-weight: 900;
-  font-size: clamp(84px, 15.4vw, 174px); line-height: 1.05; letter-spacing: .28em; padding-left: .28em;
-  color: #f1ede4; text-shadow: 0 0 60px rgba(220, 230, 220, .16), 0 12px 38px rgba(0, 0, 0, .92);
-  animation: titleFlicker 11s steps(1) infinite;
-}
-@keyframes titleFlicker { 0%, 91%, 100% { opacity: 1; filter: none; } 92% { opacity: .93; filter: brightness(.92); } 93% { opacity: 1; } 95% { opacity: .86; } 96% { opacity: 1; } }
-.heroRule { width: 54px; height: 2px; margin: 23px auto 0; background: var(--red); box-shadow: 0 0 17px rgba(190, 40, 28, .7); }
-.heroSubEn { margin-top: 21px; font-family: var(--mono); font-size: 12px; letter-spacing: .58em; padding-left: .58em; color: #aaaea7; }
-.heroLead { margin: 27px auto 0; max-width: 660px; color: #d2d7d0; font-size: clamp(14px, 1.5vw, 17px); line-height: 2; letter-spacing: .08em; text-shadow: 0 2px 16px rgba(0, 0, 0, .9); }
-.heroCtas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 48px; padding: 12px 23px; border: 1px solid transparent;
-  font-size: 13px; font-weight: 700; letter-spacing: .16em; line-height: 1.4;
-  transition: background .2s, color .2s, border-color .2s, transform .2s;
-}
-.btn:hover { transform: translateY(-2px); }
-.btnGold { background: var(--gold); color: #151008; border-color: var(--gold); box-shadow: 0 10px 34px rgba(233, 192, 122, .12); }
-.btnGold:hover { background: var(--gold-soft); border-color: var(--gold-soft); }
-.btnGhost { background: rgba(6, 12, 9, .46); color: var(--ink); border-color: rgba(233, 230, 221, .44); }
-.btnGhost:hover { border-color: var(--gold); color: var(--gold-soft); background: rgba(7, 14, 11, .72); }
-.heroMeta { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 0; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: #91a097; }
-.heroMeta span { padding: 0 15px; border-left: 1px solid rgba(188, 201, 191, .24); }
-.heroMeta span:first-child { border-left: 0; }
-.heroMeta b { color: var(--gold); font-weight: 500; }
-.scrollCue { position: absolute; left: 50%; bottom: 25px; transform: translateX(-50%); display: inline-flex; flex-direction: column; align-items: center; gap: 8px; color: #93a199; font-family: var(--mono); font-size: 9px; letter-spacing: .26em; }
-.scrollCue i { display: block; width: 1px; height: 27px; background: linear-gradient(180deg, var(--gold), transparent); animation: scrollLine 2.1s ease-in-out infinite; }
-@keyframes scrollLine { 0%, 100% { opacity: .35; transform: scaleY(.65); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); transform-origin: top; } }
-
-/* ---------- stats strip ---------- */
-.statsStrip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(5, 10, 8, .92); }
-.statsGrid { display: grid; grid-template-columns: repeat(4, 1fr); }
-.stat { padding: 25px 24px 23px; border-left: 1px solid var(--line-soft); }
-.stat:first-child { border-left: 0; }
-.stat strong { display: block; font-family: var(--serif); font-size: 31px; font-weight: 900; color: var(--gold); line-height: 1.15; letter-spacing: .02em; }
-.stat strong small { font-family: var(--mono); font-size: 11px; margin-left: 3px; font-weight: 400; color: #ad9b7b; letter-spacing: 0; }
-.stat span { display: block; margin-top: 7px; color: #7f9088; font-size: 11px; letter-spacing: .12em; line-height: 1.6; }
-
-/* ---------- sections ---------- */
-.section { padding: 104px 0; }
-.sectionTint { background: linear-gradient(180deg, rgba(8, 14, 11, .86), rgba(5, 9, 7, .84)); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
-.sectionHead { max-width: 820px; }
-.sectionHead.centered { margin-left: auto; margin-right: auto; text-align: center; }
-.sectionHead.centered .kicker::after { content: ""; display: inline-block; width: 23px; height: 1px; background: var(--red); }
-.sectionHead.centered .lead { margin-left: auto; margin-right: auto; }
-.kickerDark { color: var(--gold); }
-.section h2 { margin: 19px 0 0; font-family: var(--serif); font-weight: 900; font-size: clamp(34px, 4.4vw, 59px); line-height: 1.28; letter-spacing: .06em; color: #efebe2; text-wrap: balance; }
-.section h2 em { font-style: normal; color: var(--gold); }
-.section .lead { margin: 20px 0 0; max-width: 780px; color: #a0afa8; font-size: 14.5px; line-height: 1.95; letter-spacing: .035em; }
-.sectionFoot { margin: 38px 0 0; color: #677970; font-size: 11px; letter-spacing: .06em; line-height: 1.8; }
-
-/* ---------- feature cards ---------- */
-.featureGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 48px; }
-.featureCard {
-  position: relative; min-height: 230px; padding: 27px 25px 25px;
-  background: linear-gradient(180deg, rgba(15, 24, 20, .9), rgba(7, 13, 10, .92));
-  border: 1px solid var(--line); overflow: hidden;
-  transition: border-color .25s, transform .25s, background .25s;
-}
-.featureCard::before { content: ""; position: absolute; top: 0; left: 25px; width: 32px; height: 1px; background: var(--gold); opacity: .7; transition: width .3s; }
-.featureCard:hover { border-color: rgba(233, 192, 122, .38); transform: translateY(-3px); }
-.featureCard:hover::before { width: 74px; }
-.fcNo { display: block; font-family: var(--mono); font-size: 10px; color: var(--gold); letter-spacing: .2em; }
-.featureCard h3 { margin: 14px 0 10px; font-family: var(--serif); font-size: 21px; font-weight: 900; color: #f0ece2; letter-spacing: .06em; line-height: 1.4; }
-.featureCard p { margin: 0; color: #9baba3; font-size: 13px; line-height: 1.86; letter-spacing: .025em; }
-.featureCard.bug::before { background: var(--red-hot); }
-.featureCard .tinyGold { color: var(--gold); }
-
-/* ---------- lookback ---------- */
-.lookbackGrid { display: grid; grid-template-columns: 1.03fr .97fr; gap: 58px; align-items: center; }
-.lookbackCopy h2 { margin-top: 19px; font-size: clamp(30px, 3.4vw, 50px); }
-.lookbackLead { margin: 22px 0 0; max-width: 535px; color: #a1b0a8; font-size: 14.5px; line-height: 1.95; }
-.lookbackLead strong { color: var(--gold-soft); font-weight: 500; }
-.microStats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
-.microStat { min-width: 144px; padding: 14px 16px; background: rgba(7, 13, 10, .8); border: 1px solid var(--line); }
-.microStat b { display: block; font-family: var(--serif); font-size: 27px; line-height: 1.2; color: var(--gold); }
-.microStat b small { font-family: var(--mono); font-size: 10px; color: #aa9a7f; font-weight: 400; margin-left: 3px; }
-.microStat span { display: block; margin-top: 3px; color: #7e9087; font-size: 10.5px; letter-spacing: .1em; }
-.lookbackFigure { position: relative; margin: 0; border: 1px solid rgba(188, 201, 191, .25); background: #020504; box-shadow: 0 24px 80px rgba(0, 0, 0, .48); }
-.lookbackFigure::before, .lookbackFigure::after { content: ""; position: absolute; z-index: 2; width: 21px; height: 21px; border-color: var(--gold); border-style: solid; opacity: .6; }
-.lookbackFigure::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
-.lookbackFigure::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
-.lookbackFigure img { width: 100%; height: auto; aspect-ratio: 1920 / 800; object-fit: cover; filter: saturate(.9) contrast(1.03); }
-.lookbackFigure figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 38px 19px 14px; background: linear-gradient(180deg, transparent, rgba(2, 5, 4, .9)); color: #bdc9c2; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
-
-/* ---------- film ---------- */
-.filmSection { background: radial-gradient(900px 500px at 50% 20%, rgba(51, 14, 11, .19), transparent 70%), var(--bg); }
-.filmBox { max-width: 980px; margin: 44px auto 0; position: relative; border: 1px solid rgba(190, 201, 191, .23); background: #000; box-shadow: 0 28px 100px rgba(0, 0, 0, .62); }
-.filmBox::before, .filmBox::after { content: ""; position: absolute; z-index: 2; width: 34px; height: 34px; border-color: var(--gold); border-style: solid; opacity: .55; pointer-events: none; }
-.filmBox::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
-.filmBox::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
-.filmBox video { width: 100%; height: auto; aspect-ratio: 1280 / 534; background: #000; }
-.filmTag { position: absolute; top: 14px; left: 16px; z-index: 2; font-family: var(--mono); font-size: 9px; letter-spacing: .2em; color: var(--gold); background: rgba(4, 8, 6, .68); padding: 5px 8px; border: 1px solid rgba(233, 192, 122, .25); pointer-events: none; }
-.filmCaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: 15px; color: #7b8d84; font-size: 10.5px; letter-spacing: .05em; line-height: 1.8; }
-
-/* ---------- gallery ---------- */
-.galleryGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 47px; }
-.shot { position: relative; margin: 0; border: 1px solid var(--line); background: #000; overflow: hidden; }
-.shot img { width: 100%; height: auto; aspect-ratio: 1920 / 800; object-fit: cover; filter: saturate(.92) contrast(1.02); transition: transform 1s ease; }
-.shot:hover img { transform: scale(1.035); }
-.shot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 16px 13px; background: linear-gradient(180deg, transparent, rgba(2, 5, 4, .88)); color: #c2cdc6; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; line-height: 1.6; }
-.shot figcaption b { display: block; margin-bottom: 3px; color: #f0ece2; font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: .12em; }
-
-/* ---------- controls ---------- */
-.controlsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 46px; }
-.controlPanel { border: 1px solid var(--line); background: linear-gradient(180deg, rgba(13, 21, 17, .86), rgba(7, 13, 10, .9)); padding: 25px 24px 16px; }
-.controlPanel h3 { margin: 0 0 15px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-family: var(--serif); font-size: 19px; color: #efece2; font-weight: 900; letter-spacing: .1em; }
-.controlPanel h3 span { color: var(--gold); font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: .18em; }
-.controlPanel dl { margin: 0; }
-.controlRow { display: flex; align-items: baseline; gap: 18px; padding: 9px 0; border-top: 1px solid var(--line-soft); }
-.controlRow dt { flex: none; min-width: 134px; color: #c6d0c9; }
-.controlRow dd { margin: 0; color: #90a198; font-size: 12px; line-height: 1.8; }
-.controlRow dd em { font-style: normal; color: var(--red-hot); }
-kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10px; color: #d9d4c9; background: rgba(255, 255, 255, .035); border: 1px solid rgba(190, 195, 186, .33); padding: 2px 6px; margin: 1px 2px 1px 0; line-height: 1.6; }
-.controlNote { margin-top: 23px; padding: 12px 15px; border-left: 2px solid var(--red); background: rgba(165, 43, 34, .08); color: #9daca5; font-size: 11px; line-height: 1.8; }
-
-/* ---------- online ---------- */
-.onlineHero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 44px; }
-.onlineCard { position: relative; padding: 26px 24px 24px; border: 1px solid var(--line); background: rgba(10, 17, 14, .86); }
-.onlineCard svg { width: 23px; height: 23px; color: var(--gold); margin-bottom: 16px; }
-.onlineCard h3 { margin: 0 0 9px; font-family: var(--serif); font-size: 20px; font-weight: 900; letter-spacing: .08em; color: #f0ece2; }
-.onlineCard p { margin: 0; color: #9aaba2; font-size: 13px; line-height: 1.85; }
-.onlineNote { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 30px; margin-top: 20px; padding: 17px 20px; border: 1px solid rgba(233, 192, 122, .22); background: rgba(9, 15, 12, .82); }
-.onlineNote p { margin: 0; color: #a9b8b0; font-size: 12px; line-height: 1.8; }
-.onlineNote strong { color: var(--gold-soft); font-weight: 500; }
-.onlineNote span { color: #72857c; font-family: var(--mono); font-size: 9.5px; letter-spacing: .08em; }
-
-/* ---------- download ---------- */
-.download { position: relative; isolation: isolate; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.downloadBg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; filter: saturate(.82) contrast(1.03) brightness(.72); }
-.download::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(3, 6, 5, .92) 0%, rgba(3, 6, 5, .58) 48%, rgba(3, 6, 5, .8) 100%), linear-gradient(180deg, rgba(3, 6, 5, .24), rgba(3, 6, 5, .86)); }
-.downloadLayout { display: grid; grid-template-columns: 1.12fr .88fr; gap: 56px; align-items: center; padding: 112px 0; }
-.downloadCopy .kicker { color: var(--gold); }
-.downloadCopy .kicker::before { background: var(--gold); }
-.downloadCopy h2 { margin: 18px 0 0; font-family: var(--serif); font-size: clamp(42px, 5.3vw, 78px); font-weight: 900; letter-spacing: .09em; line-height: 1.25; color: #f1ede4; text-shadow: 0 6px 36px rgba(0, 0, 0, .8); }
-.downloadCopy .lead { max-width: 515px; margin-top: 17px; color: #b5c0b9; font-size: 14.5px; line-height: 1.95; }
-.downloadCopy .downloadActions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 29px; }
-.downloadMeta { display: flex; flex-wrap: wrap; gap: 8px 0; margin-top: 24px; color: #8c9d94; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; }
-.downloadMeta span { padding: 0 12px; border-left: 1px solid rgba(188, 201, 191, .23); }
-.downloadMeta span:first-child { border-left: 0; padding-left: 0; }
-.downloadMeta b { color: var(--gold); font-weight: 500; }
-.downloadSide { border: 1px solid rgba(233, 230, 221, .25); background: rgba(5, 9, 7, .72); padding: 24px 24px 20px; backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px); }
-.downloadSide h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 15px; font-family: var(--serif); font-weight: 900; font-size: 16px; letter-spacing: .12em; color: #f1ede4; }
-.downloadSide h3::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red-hot); box-shadow: 0 0 11px rgba(225, 87, 66, .7); }
-.qrBlock { display: flex; align-items: center; gap: 18px; }
-.qrBlock img { width: 132px; height: 132px; flex: none; background: #f1e9d9; padding: 7px; border: 1px solid rgba(233, 230, 221, .35); }
-.qrText strong { display: block; color: var(--gold-soft); font-family: var(--serif); font-size: 16px; letter-spacing: .08em; line-height: 1.4; }
-.qrText span { display: block; margin-top: 7px; color: #92a299; font-size: 11px; line-height: 1.8; }
-.downloadSide ul { list-style: none; padding: 0; margin: 17px 0 0; border-top: 1px solid var(--line-soft); padding-top: 14px; }
-.downloadSide li { position: relative; padding-left: 13px; margin: 7px 0; color: #9caba3; font-size: 11.5px; line-height: 1.75; }
-.downloadSide li::before { content: ""; position: absolute; left: 0; top: .68em; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: .75; }
-.downloadSide .releaseLink { display: inline-block; margin-top: 13px; font-family: var(--mono); font-size: 10px; color: #8e9e95; border-bottom: 1px solid rgba(142, 158, 149, .4); padding-bottom: 2px; }
-.downloadSide .releaseLink:hover { color: var(--gold); border-color: var(--gold); }
-
-/* ---------- faq ---------- */
-.faqList { max-width: 890px; margin: 42px auto 0; border-top: 1px solid var(--line); }
-.faqItem { border-bottom: 1px solid var(--line); }
-.faqItem summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; list-style: none; cursor: pointer; padding: 19px 0; color: #e2e3dc; font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .05em; line-height: 1.5; }
-.faqItem summary::-webkit-details-marker { display: none; }
-.faqItem summary::after { content: "+"; flex: none; color: var(--gold); font-family: var(--mono); font-size: 22px; font-weight: 400; line-height: 1; transition: transform .2s; }
-.faqItem[open] summary::after { content: "−"; }
-.faqItem summary:hover { color: var(--gold-soft); }
-.faqItem p { margin: -2px 0 20px; max-width: 760px; color: #96a69d; font-size: 13px; line-height: 1.95; }
-.faqItem p strong { color: var(--gold-soft); font-weight: 500; }
-.faqItem p a { color: var(--gold-soft); border-bottom: 1px solid rgba(233, 192, 122, .35); }
-
-/* ---------- footer ---------- */
-.siteFooter { background: #040706; border-top: 1px solid var(--line-soft); padding: 52px 0 35px; }
-.footerTop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 26px; }
-.footerBrand .logoMark { font-size: 24px; }
-.footerBrand p { margin: 12px 0 0; color: #72847b; font-size: 11px; letter-spacing: .08em; line-height: 1.9; }
-.footerLinks { display: flex; flex-wrap: wrap; gap: 19px; color: #95a69d; font-size: 11px; letter-spacing: .07em; }
-.footerLinks a:hover { color: var(--gold); }
-.footerSections { display: grid; grid-template-columns: 1.15fr .85fr; gap: 46px; margin-top: 37px; padding-top: 25px; border-top: 1px solid var(--line-soft); }
-.footerBlock h3 { margin: 0 0 10px; color: #aab9b0; font-family: var(--mono); font-size: 9px; letter-spacing: .24em; font-weight: 400; text-transform: uppercase; }
-.footerBlock p { margin: 0 0 7px; color: #6e8077; font-size: 10.5px; line-height: 1.9; }
-.footerBlock a { color: #9aab9f; border-bottom: 1px solid rgba(154, 171, 159, .28); }
-.footerBlock a:hover { color: var(--gold); border-color: var(--gold); }
-.footerWarn { margin-top: 26px; padding-top: 17px; border-top: 1px solid var(--line-soft); color: #5e6f67; font-size: 10px; line-height: 1.85; letter-spacing: .04em; }
-.footerWarn strong { color: #8e9e95; font-weight: 500; }
-
-/* ---------- responsive ---------- */
-@media (max-width: 920px) {
-  .navLinks { display: none; }
-  .navWrap { min-height: 62px; gap: 14px; }
-  .logoSub { display: none; }
-  .featureGrid { grid-template-columns: repeat(2, 1fr); }
-  .lookbackGrid { grid-template-columns: 1fr; gap: 33px; }
-  .lookbackFigure { order: 2; }
-  .lookbackCopy { order: 1; }
-  .onlineHero { grid-template-columns: 1fr; }
-  .downloadLayout { grid-template-columns: 1fr; gap: 34px; padding: 86px 0; }
-  .downloadSide { max-width: 520px; }
-  .footerSections { grid-template-columns: 1fr; gap: 28px; }
-}
-@media (max-width: 680px) {
-  .container { width: min(100% - 38px, 1120px); }
-  .navWrap { width: calc(100% - 32px); }
-  .logoMark { font-size: 19px; }
-  .navCta { padding: 9px 13px; font-size: 11px; }
-  .hero { min-height: 92vh; min-height: 92svh; padding: 100px 19px 80px; }
-  .hero h1 { font-size: clamp(78px, 23vw, 116px); letter-spacing: .2em; padding-left: .2em; }
-  .heroSubEn { font-size: 10px; letter-spacing: .42em; padding-left: .42em; }
-  .heroLead { font-size: 13.5px; line-height: 1.9; }
-  .heroCtas { flex-direction: column; align-items: stretch; }
-  .heroCtas .btn { width: 100%; }
-  .heroMeta { font-size: 9.5px; gap: 0; }
-  .heroMeta span { padding: 0 9px; }
-  .scrollCue { bottom: 17px; }
-  .section { padding: 73px 0; }
-  .statsGrid { grid-template-columns: 1fr 1fr; }
-  .stat { padding: 18px 18px 18px; border-left: 1px solid var(--line-soft); border-top: 1px solid var(--line-soft); }
-  .stat:nth-child(1), .stat:nth-child(2) { border-top: 0; }
-  .stat:nth-child(odd) { border-left: 0; }
-  .stat strong { font-size: 26px; }
-  .stat span { font-size: 10px; letter-spacing: .06em; }
-  .featureGrid { grid-template-columns: 1fr; gap: 11px; margin-top: 35px; }
-  .featureCard { min-height: 0; padding: 23px 21px 21px; }
-  .featureCard h3 { font-size: 19px; }
-  .section h2 { font-size: clamp(30px, 8vw, 43px); }
-  .section .lead { font-size: 13.5px; }
-  .microStats { gap: 8px; }
-  .microStat { flex: 1; min-width: 132px; padding: 12px 13px; }
-  .microStat b { font-size: 23px; }
-  .filmBox { margin-top: 32px; }
-  .filmTag { font-size: 8px; top: 9px; left: 9px; }
-  .galleryGrid { grid-template-columns: 1fr; gap: 11px; margin-top: 34px; }
-  .controlsGrid { grid-template-columns: 1fr; margin-top: 33px; }
-  .controlPanel { padding: 21px 18px 13px; }
-  .controlRow dt { min-width: 115px; }
-  .onlineHero { margin-top: 31px; }
-  .onlineCard { padding: 22px 20px 20px; }
-  .onlineNote { padding: 15px 16px; }
-  .downloadLayout { padding: 70px 0; }
-  .downloadCopy h2 { font-size: clamp(36px, 11vw, 54px); }
-  .downloadSide { padding: 19px 18px 16px; }
-  .qrBlock img { width: 110px; height: 110px; }
-  .faqList { margin-top: 30px; }
-  .faqItem summary { font-size: 16px; padding: 16px 0; }
-  .faqItem p { font-size: 12.5px; }
-  .siteFooter { padding: 39px 0 27px; }
-  .footerTop { gap: 19px; }
-  .footerLinks { gap: 13px; font-size: 10px; }
-  .heroShade { background: linear-gradient(180deg, rgba(2, 5, 4, .64) 0%, rgba(2, 5, 4, .7) 45%, rgba(2, 5, 4, .96) 100%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-}
-/* ---------- player workshop ---------- */
-.devShell { margin-top: 40px; }
-.devSteps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.devCard { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(17, 30, 25, .82), rgba(7, 13, 10, .82)); padding: 22px; }
-.devCard .fcNo { display: block; margin-bottom: 12px; font-family: var(--mono); color: var(--gold); font-size: 10px; letter-spacing: .17em; }
-.devCard h3 { margin: 0 0 9px; font-family: var(--serif); color: #ece8db; font-size: 20px; }
-.devCard p { margin: 0; color: #a0afa8; font-size: 13px; line-height: 1.9; }
-.devCard code, .devRule code { color: var(--gold-soft); font-family: var(--mono); font-size: .92em; }
-.devExamples { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items:start; gap: 12px; margin-top: 18px; }
-.devExample summary { cursor:pointer; color:var(--gold); }
-.devExample summary span { display:block; margin-top:6px; }
-.devExample .devPromptHead { margin:14px 0 0; }
-.devExample .devPromptHead a { color:var(--gold-soft); font-size:13px; text-decoration:underline; }
-.devExamples .devExample:first-child { grid-column:auto; }
-.devExample[open] summary { margin-bottom:12px; }
-.devExample:hover { border-color: var(--gold); background: rgba(233, 192, 122, .05); }
-.devExample b { font-family: var(--serif); font-size: 17px; color: var(--gold-soft); }
-.devExample span { color: #85958c; font-size: 11px; line-height: 1.7; }
-.devRule { margin-top: 28px; padding: 23px 25px; border-left: 2px solid var(--red-hot); background: rgba(5, 10, 8, .6); color: #aab8b0; font-size: 13px; line-height: 1.95; }
-.devRule strong { color: #f0e7d4; }
-.devRule p { margin: 0 0 9px; }
-.devRule p:last-child { margin-bottom: 0; }
-.devPromptGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
-.devPrompt { min-width: 0; border: 1px solid var(--line); background: #060c09; padding: 20px; }
-.devPrompt:first-child { grid-column: 1 / -1; }
-.devPromptHead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-.devPromptHead h3 { margin: 0; color: #ece8db; font-family: var(--serif); font-size: 19px; }
-.copyPrompt { cursor: pointer; border: 1px solid rgba(233, 192, 122, .42); border-radius: 0; background: rgba(233, 192, 122, .06); color: var(--gold-soft); padding: 8px 13px; font: 600 11px/1.4 var(--sans); letter-spacing: .08em; min-height: 38px; }
-.copyPrompt:hover { background: rgba(233, 192, 122, .14); }
-.copyPrompt:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-.devPrompt pre { margin: 0; padding: 14px 15px; border: 1px solid var(--line-soft); background: #040907; color: #c9d6ce; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.85 var(--mono); user-select: text; -webkit-user-select: text; }
-.devCombo { margin-top: 16px; }
-.devCombo h4 { margin: 15px 0 8px; color: #b7c5bd; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; }
-.devCombo h4:first-of-type { margin-top: 0; }
-.devPrompt p { margin: 10px 0 0; color: #788a80; font-size: 11px; line-height: 1.8; }
-.devFoot { margin-top: 17px; color: #7d9186; font-size: 12px; line-height: 1.9; }
-.devFoot a { color: var(--gold-soft); border-bottom: 1px solid rgba(233, 192, 122, .3); }
-@media (max-width: 680px) {
-  .devSteps, .devPromptGrid { grid-template-columns: 1fr; }
-  .devCombo { margin-top: 14px; }
-  .devExamples { grid-template-columns: minmax(0,1fr); }
-  .devRule { padding: 18px 17px; }
-  .devPrompt { padding: 15px; }
-  .devPrompt:first-child { grid-column: auto; }
-  .devPrompt pre { font-size: 11.5px; }
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到正文</a>
 
 <header class="siteHeader">
   <div class="navWrap">
-    <a class="logo" href="#top" aria-label="别回头 · 夜班跑酷 首页">
-      <span class="logoMark"><i></i>别回头</span>
-      <span class="logoSub">NIGHT SHIFT RUN</span>
+    <a class="logo" href="#top" aria-label="NIGHTFALL 首页">
+      <span class="logoMark"><i></i>NIGHTFALL</span>
+      <span class="logoSub">独立游戏</span>
     </a>
     <nav class="navLinks" aria-label="页面导航">
-      <a href="#features">特色</a>
-      <a href="#lookback">回头</a>
-      <a href="#film">短片</a>
-      <a href="#gallery">画面</a>
-      <a href="#howto">操作</a>
-      <a href="#developers">开发者</a>
-      <a href="#download">下载</a>
-      <a href="play/index.html" target="_blank" rel="noopener">电脑版</a>
+      <a href="#projects">作品</a>
+      <a href="#about">关于</a>
+      <a href="game/index.html">别回头官网</a>
+      <a href="play/index.html" target="_blank" rel="noopener">直接玩</a>
+      <a href="https://github.com/qyq2009/dont-look-back" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
-    <a class="navCta" href="https://wwaqq.lanzoum.com/iqqOL4ld1rzc" target="_blank" rel="noopener">蓝奏云 · 938t</a>
+    <a class="navCta" href="play/index.html" target="_blank" rel="noopener">夜班入口</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="heroMedia">
-      <img src="assets/hero.jpg" width="1920" height="800" alt="B3 夜班走廊，荧光灯下褪色的绿色墙面、积水的地面和远处亮着的红灯">
+  <section class="nfHero" id="top">
+    <div class="nyHang" aria-hidden="true">
+      <svg class="lantern" viewBox="0 0 64 120">
+        <line x1="32" y1="0" x2="32" y2="14" stroke="#e8bd74" stroke-width="2"/>
+        <rect x="22" y="14" width="20" height="6" rx="2" fill="#e8bd74"/>
+        <ellipse cx="32" cy="52" rx="26" ry="30" fill="#b3271b"/>
+        <ellipse cx="32" cy="52" rx="26" ry="30" fill="none" stroke="#e8bd74" stroke-width="1.2" stroke-opacity=".7"/>
+        <ellipse cx="32" cy="52" rx="14" ry="30" fill="none" stroke="#7a140d" stroke-width="1.2"/>
+        <text x="32" y="61" text-anchor="middle" font-size="26" font-family="serif" fill="#f6d9a0">福</text>
+        <rect x="24" y="80" width="16" height="6" rx="2" fill="#e8bd74"/>
+        <line x1="32" y1="86" x2="32" y2="116" stroke="#e8bd74" stroke-width="2"/>
+      </svg>
+      <svg class="lantern lanternB" viewBox="0 0 64 120">
+        <line x1="32" y1="0" x2="32" y2="14" stroke="#e8bd74" stroke-width="2"/>
+        <rect x="22" y="14" width="20" height="6" rx="2" fill="#e8bd74"/>
+        <ellipse cx="32" cy="52" rx="26" ry="30" fill="#c43b25"/>
+        <ellipse cx="32" cy="52" rx="26" ry="30" fill="none" stroke="#e8bd74" stroke-width="1.2" stroke-opacity=".7"/>
+        <ellipse cx="32" cy="52" rx="14" ry="30" fill="none" stroke="#7a140d" stroke-width="1.2"/>
+        <text x="32" y="61" text-anchor="middle" font-size="26" font-family="serif" fill="#f6d9a0">春</text>
+        <rect x="24" y="80" width="16" height="6" rx="2" fill="#e8bd74"/>
+        <line x1="32" y1="86" x2="32" y2="116" stroke="#e8bd74" stroke-width="2"/>
+      </svg>
     </div>
-    <div class="heroShade" aria-hidden="true"></div>
-    <div class="heroInner">
-      <div class="kicker"><span class="pulse"></span> ST. AUGUSTINE HOSPITAL · SUBLEVEL 3 · 03:17</div>
-      <h1>别回头</h1>
-      <div class="heroRule" aria-hidden="true"></div>
-      <div class="heroSubEn">NIGHT SHIFT RUN</div>
-      <p class="heroLead">夜班走廊。脚步声不止你一个。<br>跑下去，别撞上，也别总回头看它。</p>
-      <div class="heroCtas">
-        <a class="btn btnGold" href="https://wwaqq.lanzoum.com/iqqOL4ld1rzc" target="_blank" rel="noopener" style="text-transform:none">蓝奏云下载 APK · 提取码 938t</a>
-        <a class="btn btnGhost" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.10/dlb-v11210.apk" target="_blank" rel="noopener">GitHub 备用下载</a>
-        <a class="btn btnGhost" href="#developers">在线阅读开发者文档</a>
-        <a class="btn btnGhost" href="play/index.html" target="_blank" rel="noopener">电脑版（浏览器直接玩）</a>
-        <a class="btn btnGhost" href="#film">看 15 秒开场短片</a>
-      </div>
-      <div class="heroMeta">
-        <span><b>v1.12.10</b></span>
-        <span>Android 7.0+</span>
-        <span>约 65 MB</span>
-        <span>免费下载</span>
-      </div>
-    </div>
-    <a class="scrollCue" href="#features" aria-label="向下查看游戏特色">往下走<i></i></a>
-  </section>
-
-  <div class="statsStrip" aria-label="游戏数据">
-    <div class="statsGrid container">
-      <div class="stat"><strong>500<small>m</small></strong><span>一道钢闸门换场</span></div>
-      <div class="stat"><strong>B3 <small>→</small> B2 <small>→</small> B1 <small>→</small> B4</strong><span>走廊 / 停尸间 / 旧锅炉房 / 手术室</span></div>
-      <div class="stat"><strong>3<small>种</small></strong><span>道具与急救包</span></div>
-      <div class="stat"><strong>∞</strong><span>没有终点</span></div>
-    </div>
-  </div>
-
-  <section class="section" id="features">
-    <div class="container">
-      <div class="sectionHead">
-        <div class="kicker kickerDark">NIGHT SHIFT RULES</div>
-        <h2>夜班没有终点，<br>只有下一道门。</h2>
-        <p class="lead">跑得越久，钢闸门后的空气就越冷。B3 走廊、B2 停尸间、B1 旧锅炉房、B4 废弃手术室，每 500 米换一次场；它会一直跟在身后，不着急。</p>
-      </div>
-      <div class="featureGrid">
-        <article class="featureCard">
-          <span class="fcNo">01 / 换场</span>
-          <h3>500 米换一次气</h3>
-          <p>穿过钢闸门，冷雾与闪光之后，B3 走廊切换成 B2 停尸间，再切换成 B1 旧锅炉房和 B4 废弃手术室。尸袋、吊链、煤车、低垂蒸汽管、手术帘和无影灯轮番接班。没有终点。</p>
-        </article>
-        <article class="featureCard">
-          <span class="fcNo">02 / 追逐</span>
-          <h3>它一直在身后</h3>
-          <p>危险条、心跳、逐渐加重的脚步声——身后的距离不是装饰。别让它贴到 <span class="tinyGold">1.3 米</span> 以内，除非你打算早早结束夜班。</p>
-        </article>
-        <article class="featureCard">
-          <span class="fcNo">03 / 回头</span>
-          <h3>回头有分，也有代价</h3>
-          <p>按住回头，回头分会按秒往上累积；它也会趁这时候贴近。回头这件事，得算清楚。算不清的人，通常跑不远。</p>
-        </article>
-        <article class="featureCard">
-          <span class="fcNo">04 / 道具</span>
-          <h3>三种道具，三次喘气</h3>
-          <p>镇静剂把它推远，肾上腺素短暂提速，急救包替你挡下一次撞击。跑过去自动拾取；别把急救包留到太晚。</p>
-        </article>
-        <article class="featureCard">
-          <span class="fcNo">05 / 障碍</span>
-          <h3>障碍也会动</h3>
-          <p>低障碍会左右摆、前后滚，高障碍会左右摆。看准节奏再决定是跳过还是滑过去；连续越过还会让连跳数往上走。</p>
-        </article>
-        <article class="featureCard bug">
-          <span class="fcNo">06 / 声音</span>
-          <h3>音乐追着你跑</h3>
-          <p>追逐曲会随危险程度变响；B3、B2、B1 各有自己的环境声，旧锅炉房的蒸汽还会盖住一部分它的低吼。建议戴耳机——如果你不介意离它更近一点。</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section sectionTint" id="lookback">
-    <div class="container lookbackGrid">
-      <div class="lookbackCopy">
-        <div class="kicker kickerDark">DON'T LOOK BACK</div>
-        <h2>别回头。<br>除非你算得清代价。</h2>
-        <p class="lookbackLead">按住回头，分数会涨；它也会趁机靠近。离得越近，追逐音乐越响，心跳越快。所以，<strong>回头可以，但要挑时候。</strong></p>
-        <div class="microStats">
-          <div class="microStat"><b>30<small>分/秒</small></b><span>回头收益</span></div>
-          <div class="microStat"><b>1.3<small>m</small></b><span>它碰到你的距离</span></div>
+    <div class="nfHeroGrid">
+      <div>
+        <div class="kicker"><span class="pulse"></span> 2027 · 新年快乐 <span class="nyPill"><b>HAPPY NEW YEAR</b></span></div>
+        <h1 class="nfTitle">NIGHTFALL</h1>
+        <div class="nfSub">独立游戏 · 夜还很长</div>
+        <p class="nfLead">一个人的游戏厂牌。先把夜晚讲完——<strong>《别回头 · 夜班跑酷》</strong>已上线，免费下载 Android APK，也可以在浏览器里直接开跑。</p>
+        <div class="nfCtas">
+          <a class="btn btnGold" href="game/index.html">进入《别回头》官网</a>
+          <a class="btn btnRed" href="play/index.html" target="_blank" rel="noopener">直接玩网页版</a>
+          <a class="btn btnGhost" href="#projects">看作品</a>
+        </div>
+        <div class="heroMeta" style="margin-top:30px">
+          <span><b>v1.12.10</b></span><span>Android 7.0+</span><span>电脑网页版</span><span>免费</span>
         </div>
       </div>
-      <figure class="lookbackFigure">
-        <img src="assets/monster.jpg" width="1920" height="800" loading="lazy" alt="红灯亮起的走廊里，一个四肢细长的身影站在路中央">
-        <figcaption>它跟上来了。 · 开场短片画面</figcaption>
+      <figure class="nfShot">
+        <img src="assets/hero.jpg" width="1920" height="800" alt="《别回头》B3 夜班走廊，荧光灯下褪色的绿色墙面和积着水的地面">
+        <figcaption>《别回头 · 夜班跑酷》 · B3 走廊</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section filmSection" id="film">
-    <div class="container">
-      <div class="sectionHead centered">
-        <div class="kicker kickerDark">THE SHORT FILM</div>
-        <h2>先看一眼这条走廊。</h2>
-        <p class="lead">15 秒开场短片。建议戴耳机，把音量调到刚好能听见脚步的位置。</p>
-      </div>
-      <div class="filmBox">
-        <span class="filmTag">OPENING FILM · 15″</span>
-        <video controls playsinline preload="metadata" poster="assets/poster.jpg" width="1280" height="534" aria-label="《别回头》开场短片">
-          <source src="assets/teaser.mp4" type="video/mp4">
-          你的浏览器不支持 HTML5 视频播放。可以直接下载游戏在 Android 上观看。
-        </video>
-      </div>
-      <div class="filmCaption">
-        <span>开场短片《别回头》 · 项目素材</span>
-        <span>游戏内为实时生成的第一人称 3D 场景</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="gallery">
+  <section class="nfSection" id="projects">
     <div class="container">
       <div class="sectionHead">
-        <div class="kicker kickerDark">SUBLEVEL 3</div>
-        <h2>红灯亮起的时候，<br>走廊会变长。</h2>
-        <p class="lead">以下画面来自开场短片。游戏里的 B3 走廊、B2 停尸间和 B1 旧锅炉房都由程序实时生成；跑过第一千米，它会把你交给 B2 停尸间，再一千米是旧锅炉房。</p>
+        <div class="kicker kickerDark">PROJECTS · 作品</div>
+        <h2>现在只有一款，<br>以后不止。</h2>
+        <p class="lead">所有作品都会挂在这个域名下。新的夜晚还在写。</p>
       </div>
-      <div class="galleryGrid">
-        <figure class="shot">
-          <img src="assets/corridor.jpg" width="1920" height="800" loading="lazy" alt="绿色灯光下的 B3 夜班走廊">
-          <figcaption><b>B3 走廊</b>荧光灯 · 水磨石 · 剥落的墙皮</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/redhall.jpg" width="1920" height="800" loading="lazy" alt="红光下的走廊，尽头是亮着绿灯的出口">
-          <figcaption><b>红灯之后</b>出口还亮着，但你还没到</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/monster.jpg" width="1920" height="800" loading="lazy" alt="夜班走廊中央站着四肢细长的怪物">
-          <figcaption><b>它跟上来了</b>走廊尽头不止有灯</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/monster-close.jpg" width="1920" height="800" loading="lazy" alt="怪物伸出手，逼近镜头">
-          <figcaption><b>别回头</b>它已经在你身后</figcaption>
-        </figure>
-      </div>
-      <p class="sectionFoot">画面为开场短片静帧；游戏内是实时生成、可操作的 3D 场景。四个正式场景每 500 米轮换一次。</p>
-    </div>
-  </section>
-
-  <section class="section sectionTint" id="howto">
-    <div class="container">
-      <div class="sectionHead">
-        <div class="kicker kickerDark">HOW TO SURVIVE</div>
-        <h2>键盘、拇指，<br>或者你的运气。</h2>
-        <p class="lead">桌面用键盘，手机用触屏；游戏横屏。拿到道具自动生效，跑过出口之前别停下来。</p>
-      </div>
-      <div class="controlsGrid">
-        <div class="controlPanel">
-          <h3>键盘 <span>KEYBOARD</span></h3>
-          <dl>
-            <div class="controlRow"><dt><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></dt><dd>左右换道</dd></div>
-            <div class="controlRow"><dt><kbd>空格</kbd><kbd>W</kbd><kbd>↑</kbd></dt><dd>起跳，越过担架、轮椅</dd></div>
-            <div class="controlRow"><dt><kbd>S</kbd><kbd>↓</kbd></dt><dd>滑铲，钻过风管</dd></div>
-            <div class="controlRow"><dt><kbd>Q</kbd> 按住</dt><dd>回头 <em>（它会靠近）</em></dd></div>
-            <div class="controlRow"><dt><kbd>P</kbd> / <kbd>Esc</kbd></dt><dd>暂停</dd></div>
-            <div class="controlRow"><dt><kbd>R</kbd></dt><dd>在结算页重开</dd></div>
-          </dl>
-        </div>
-        <div class="controlPanel">
-          <h3>触屏 <span>TOUCH</span></h3>
-          <dl>
-            <div class="controlRow"><dt><span class="touchKey">左右滑动</span></dt><dd>换道</dd></div>
-            <div class="controlRow"><dt><span class="touchKey">上滑 / 点按</span></dt><dd>起跳</dd></div>
-            <div class="controlRow"><dt><span class="touchKey">下滑</span></dt><dd>滑铲</dd></div>
-            <div class="controlRow"><dt><span class="touchKey">按住「回头」</span></dt><dd>回头，右下角</dd></div>
-            <div class="controlRow"><dt><span class="touchKey">右上角暂停</span></dt><dd>暂停 / 继续</dd></div>
-            <div class="controlRow"><dt><span class="touchKey">点空白处</span></dt><dd>结算页重开</dd></div>
-          </dl>
-        </div>
-      </div>
-      <div class="controlNote">v1.12.10 打开后直接进入标题或登录，不播启动聚字动画。标题页的「起始场景」是聚光卡片轮播：点两侧卡片、点圆点、左右拖动或按 ← →，B3 走廊、B2 停尸间、B1 旧锅炉房、B4 废弃手术室会滑到中央并放大；选择会记住。不选也没关系，每 500 米都会自动换场。按下「开始逃跑」时，按钮先收缩，下方长出带吸积盘和旋入星尘的黑洞，再进入走廊。手机建议横屏，戴耳机。</div>
-    </div>
-  </section>
-
-  <section class="section" id="online">
-    <div class="container">
-      <div class="sectionHead">
-        <div class="kicker kickerDark">ONLINE NIGHT RECORD</div>
-        <h2>夜班记录，<br>不只你一个人。</h2>
-        <p class="lead">排行榜、地图投稿和问题反馈都在游戏里。第一次进入需要注册账号并验证邮箱。</p>
-      </div>
-      <div class="onlineHero">
-        <article class="onlineCard">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H3v2a3 3 0 0 0 3 3M18 6h3v2a3 3 0 0 1-3 3"/></svg>
-          <h3>在线排行榜</h3>
-          <p>登录后，成绩会提交到在线排行榜；榜单按账号去重，只显示每位玩家的最佳成绩（TOP 10）。结算页刷新个人最佳时会显示名次。夜班记录只保存登录账号的成绩。</p>
-        </article>
-        <article class="onlineCard">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6z"/><path d="M9 3v15M15 6v15"/></svg>
-          <h3>地图投稿</h3>
-          <p>B1 旧锅炉房已经上线，下一张地图还在等夜班同事的想法。在标题页「投稿 / 反馈」里写下场景、障碍或怪物节奏，最多附 3 张参考图。</p>
-        </article>
-        <article class="onlineCard">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 13h5"/></svg>
-          <h3>问题反馈</h3>
-          <p>卡住了、太黑、音乐太响？在同一个界面提交问题反馈，作者会在后台看到你的文字和图片。</p>
-        </article>
-      </div>
-      <div class="onlineNote">
-        <p><strong>首次进入：</strong>注册账号 → 收邮箱验证码（5 小时内有效）→ 设置唯一昵称。登录后本机会记住，之后打开自动进入。</p>
-        <span>ACCOUNT REQUIRED FOR LEADERBOARD / FEEDBACK</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="download" id="download">
-    <img class="downloadBg" src="assets/exit.jpg" width="1920" height="800" loading="lazy" alt="">
-    <div class="container">
-      <div class="downloadLayout">
-        <div class="downloadCopy">
-          <div class="kicker">END OF SHIFT</div>
-          <h2>出口在这边。</h2>
-          <p class="lead">下载 Android APK 或打开电脑网页版，今晚就上班。Android 7.0 或更高版本，免费。</p>
-          <div class="downloadActions">
-            <a class="btn btnGold" href="https://wwaqq.lanzoum.com/iqqOL4ld1rzc" target="_blank" rel="noopener" style="text-transform:none">蓝奏云下载 APK · 提取码 938t</a>
-            <a class="btn btnGhost" href="https://github.com/qyq2009/dont-look-back/releases/download/v1.12.10/dlb-v11210.apk" target="_blank" rel="noopener">GitHub 备用下载</a>
-            <a class="btn btnGhost" href="#developers">在线阅读开发者文档</a>
-            <a class="btn btnGhost" href="play/index.html" target="_blank" rel="noopener">电脑版（浏览器直接玩）</a>
-            <button class="copyPrompt" type="button" data-copy="apk-code">复制提取码</button>
+      <div class="nfProjects">
+        <article class="nfCard">
+          <div class="nfCardImg">
+            <span class="nfCardNo">01 · 已发布</span>
+            <img src="assets/redhall.jpg" width="1920" height="800" loading="lazy" alt="红光下的走廊，尽头是一扇亮着绿灯的门">
           </div>
-          <div class="downloadMeta">
-            <span><b>v1.12.10</b></span>
-            <span>约 65 MB</span>
-            <span>Android 7.0+</span>
-            <span>免费</span>
-          </div>
-        </div>
-        <aside class="downloadSide">
-          <h3>扫码打开下载页</h3>
-          <div class="qrBlock">
-            <img src="assets/qr.png" width="132" height="132" alt="二维码：打开别回头夜班跑酷下载页">
-            <div class="qrText">
-              <strong>手机扫一扫</strong>
-              <span>直接进入本页下载区<br>可选 Android 或电脑网页版</span>
+          <div class="nfCardBody">
+            <h3>别回头 · 夜班跑酷<small>NIGHT SHIFT RUN</small></h3>
+            <p>第一人称 3D 夜班无尽跑酷。B3 走廊、B2 停尸间、B1 旧锅炉房、B4 废弃手术室，每 500 米穿过一道钢闸门换场；它会一直跟在你身后，不着急。</p>
+            <div class="nfCardMeta"><span>v1.12.10</span><span>Android APK</span><span>网页版</span><span>免费</span></div>
+            <div class="nfCardActions">
+              <a class="btn btnGold" href="game/index.html">进入官网</a>
+              <a class="btn btnRed" href="play/index.html" target="_blank" rel="noopener">直接玩</a>
+              <a class="btn btnGhost" href="game/index.html#download">下载 APK</a>
             </div>
           </div>
-          <ul>
-            <li>APK 约 65 MB，Android 7.0 或更高版本</li>
-            <li>新版文档内置在设置中，可从 .dlb 或 .json 自动识别配置</li>
-            <li>电脑版：浏览器直接玩，免安装，共用排行榜</li>
-            <li>首次进入游戏需邮箱注册并接收验证码</li>
-            <li>打开直接进入标题 / 登录，按下开始仍有黑洞过渡</li>
-            <li>首次登录后会播放 15 秒开场短片</li>
-            <li>公告与更新在标题页内提示，更新按钮不自动安装</li>
-            <li>排行榜 / 投稿需要联网，跑酷可离线</li>
-            <li>手机横屏游玩，建议戴耳机</li>
-          </ul>
-          <p>蓝奏云提取码：<code id="apk-code">938t</code></p>
-          <a class="releaseLink" href="https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10" target="_blank" rel="noopener">查看 v1.12.10 发布说明 ↗</a>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="section sectionTint" id="developers">
-    <div class="container">
-      <div class="sectionHead">
-        <div class="kicker kickerDark">PLAYER WORKSHOP / JSON v1</div>
-        <h2>开发者文档<br><em>主题、地图与模组</em></h2>
-        <p class="lead">在本页就能查规则、展开示例、复制配置和 AI 提示词，无需下载文档。想在游戏里试跑时，再将配置保存为 <code>.dlb</code> 或 <code>.json</code> 文件。</p>
-      </div>
-      <div class="devShell">
-        <div class="devSteps">
-          <article class="devCard">
-            <span class="fcNo">01 / 导入</span>
-            <h3>选文件，不用选类型</h3>
-            <p>在游戏标题页打开「玩法说明 / 设置 → 导入文件」。选好文件后，游戏会自动识别主题、地图、模组或组合包。核对名称和计分方式，再点「确认应用」。取消或格式不对不会覆盖已有配置。</p>
-          </article>
-          <article class="devCard">
-            <span class="fcNo">02 / 计分边界</span>
-            <h3>练习不碰正式成绩</h3>
-            <p>仅换界面主题仍正常计分。含 <code>map</code> 或 <code>mod</code> 就是练习模式，不写排行榜、个人最佳、生涯和成就。每个设备保存一份配置，不上传云端；暂停时只可查看，回到标题页才能应用或恢复默认。</p>
-          </article>
-          <article class="devCard">
-            <span class="fcNo">03 / 给 AI</span>
-            <h3>复制提示词，再补创意</h3>
-            <p>复制下方对应提示词，加上你想要的灯色、起点或难度，让 AI 输出 UTF-8 的 <code>.dlb</code> 文件。只接受纯 JSON，不给代码执行，不加载外部脚本、图片或模型。</p>
-          </article>
-        </div>
-
-        <div class="devRule">
-          <p><strong>文件规则：</strong><code>.dlb</code> 是纯文本 JSON，不是压缩包。上限 32 KB、8192 个字符；一个对象，<code>schema</code> 必须是数字 <code>1</code>，<code>name</code> 限 1–24 个中英文、数字、空格或半角短横线；再提供非空 <code>theme</code>、<code>map</code>、<code>mod</code> 至少一项。</p>
-          <p><strong>theme：</strong><code>accent</code> 为按钮边框与状态栏强调色，<code>panel</code> 为面板底色，<code>title</code> 为标题色。颜色用 <code>#RRGGBB</code>，建议深底亮字。</p>
-          <p><strong>map：</strong><code>base</code> 可为 <code>B3</code>、<code>B2</code>、<code>B1</code>、<code>B4</code>，仍按原规则换区；<code>fog</code> 为雾色，<code>density</code> 为雾浓度 0.008–0.035。<code>rows</code> 是 1–64 行字符串数组，从 34 米起循环，替代随机障碍和道具。每行三位代表左中右：<code>.</code> 空道、<code>L</code> 跳过、<code>H</code> 滑过、<code>X</code> 封道；至少留一个点。<code>spacing</code> 为行距 10–30 米，默认 16，仅搭配 <code>rows</code> 使用。</p>
-          <p><strong>mod：</strong><code>speed</code> 是跑速倍率 0.7–1.3，<code>jump</code> 是起跳速度倍率 0.8–1.2，默认均为 1。例如 <code>H.X</code> 表示左侧滑铲、中间畅通、右侧封闭。</p>
-          <p>省略 <code>base</code> 时可在标题页选起点；省略 <code>rows</code> 时保留随机障碍和道具。建议从 16–20 米行距开始，避免让唯一的空道在左右两端连续跳变。</p>
-          <p>使用 UTF-8 编码，数字不加引号，不写尾逗号、注释、未知字段、脚本或外链。新文件替换整份配置，想同时使用多个效果，就把它们写在同一份文件里。</p>
-        </div>
-
-        <div class="devDownload">
-          <div class="sectionHead"><h3 style="margin:26px 0 0;color:#e9e5d6;font-family:var(--serif);font-size:23px">在线示例 · 点开查看配置</h3></div>
-          <div class="devExamples">
-            <details class="devExample devPrompt">
-              <summary><b>海盐夜灯 · 主题</b><span>青绿与暖金配色，正常计分。</span></summary>
-              <pre id="sample-theme">{
-  "schema": 1, "name": "海盐夜灯",
-  "theme": {"accent":"#7AEAD4", "panel":"#082027", "title":"#FFE7A6"}
-}</pre>
-              <div class="devPromptHead"><button type="button" class="copyPrompt" data-copy="sample-theme">复制配置</button><a href="developers/examples/haiyan-yedeng.dlb" download>保存示例 .dlb</a></div>
-            </details>
-            <details class="devExample devPrompt">
-              <summary><b>冰柜巡逻线 · 地图</b><span>B2 起点，六排障碍循环，练习模式。</span></summary>
-              <pre id="sample-map">{
-  "schema": 1, "name": "冰柜巡逻线",
-  "map": {
-    "base":"B2", "fog":"#193244", "density":0.022,
-    "spacing":16, "rows":[".L.","H.X","..L","XH.","...",".XL"]
-  }
-}</pre>
-              <div class="devPromptHead"><button type="button" class="copyPrompt" data-copy="sample-map">复制配置</button><a href="developers/examples/binggui-xunluoxian.dlb" download>保存示例 .dlb</a></div>
-            </details>
-            <details class="devExample devPrompt">
-              <summary><b>慢速高跳 · 模组</b><span>跑速 85%，起跳速度 112%，练习模式。</span></summary>
-              <pre id="sample-mod">{
-  "schema": 1, "name": "慢速高跳",
-  "mod": {"speed":0.85, "jump":1.12}
-}</pre>
-              <div class="devPromptHead"><button type="button" class="copyPrompt" data-copy="sample-mod">复制配置</button><a href="developers/examples/mansu-gaotiao.dlb" download>保存示例 .dlb</a></div>
-            </details>
-            <details class="devExample devPrompt">
-              <summary><b>雾蓝练习场 · 组合包</b><span>同时应用主题、地图与模组，练习模式。</span></summary>
-              <pre id="combo-example-web">{
-  "schema": 1, "name": "雾蓝练习场",
-  "theme": {"accent":"#7AEAD4", "panel":"#082027", "title":"#FFE7A6"},
-  "map": {
-    "base":"B2", "fog":"#193244", "density":0.022,
-    "spacing":16, "rows":[".L.","H.X","..L","XH.","...",".XL"]
-  },
-  "mod": {"speed":0.85, "jump":1.12}
-}</pre>
-              <div class="devPromptHead"><button type="button" class="copyPrompt" data-copy="combo-example-web">复制配置</button><a href="developers/examples/wulan-lianxichang.dlb" download>保存示例 .dlb</a></div>
-            </details>
-          </div>
-        </div>
-
-        <div class="devPromptGrid">
-          <article class="devPrompt">
-            <div class="devPromptHead"><h3>配色主题 · 提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-theme-web">复制提示词</button></div>
-            <pre id="prompt-theme-web">为《别回头》制作一个原创配色主题，提供可直接下载导入的 .dlb 文件（UTF-8 纯 JSON，不压缩，最多 8192 字符），也可用 .json。不能给文件时只输出 JSON，不加注释或 Markdown。仅含 schema（固定数字 1）、name（1–24 个中英文、数字、空格或短横线）和非空 theme 对象。不要脚本、外链或其他字段。theme：accent 为按钮边框和状态栏强调色，panel 为面板底色，title 为标题色。颜色用 #RRGGBB，建议深底亮字。
-格式参考：{&quot;schema&quot;:1,&quot;name&quot;:&quot;海盐夜灯&quot;,&quot;theme&quot;:{&quot;accent&quot;:&quot;#7AEAD4&quot;,&quot;panel&quot;:&quot;#082027&quot;,&quot;title&quot;:&quot;#FFE7A6&quot;}}
-我的创意：</pre>
-            <p>在末尾加一句想法，例如：海盐青绿点缀，标题用暖金色，面板保持深色。</p>
-          </article>
-          <article class="devPrompt">
-            <div class="devPromptHead"><h3>地图变体 · 提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-map-web">复制提示词</button></div>
-            <pre id="prompt-map-web">为《别回头》制作一个原创地图变体，提供可直接下载导入的 .dlb 文件（UTF-8 纯 JSON，不压缩，最多 8192 字符），也可用 .json。不能给文件时只输出 JSON，不加注释或 Markdown。仅含 schema（固定数字 1）、name（1–24 个中英文、数字、空格或短横线）和非空 map 对象。不要脚本、外链或其他字段。map：base 指定起点 B3 走廊、B2 停尸间、B1 旧锅炉房或 B4 手术室，仍按原规则换区。fog 为 #RRGGBB 雾色，density 为雾浓度 0.008–0.035。rows 为 1–64 行的字符串数组，从 34 米开始循环，替代随机障碍和道具。每行左中右共 3 位：. 空道、L 跳过、H 滑过、X 封道，至少一个点。spacing 为行距 10–30 米，默认 16，仅搭配 rows 使用。
-格式参考：{&quot;schema&quot;:1,&quot;name&quot;:&quot;冰柜巡逻线&quot;,&quot;map&quot;:{&quot;base&quot;:&quot;B2&quot;,&quot;fog&quot;:&quot;#193244&quot;,&quot;density&quot;:0.022,&quot;spacing&quot;:16,&quot;rows&quot;:[&quot;.L.&quot;,&quot;H.X&quot;,&quot;..L&quot;,&quot;XH.&quot;,&quot;...&quot;,&quot;.XL&quot;]}}
-我的创意：</pre>
-            <p>在末尾加一句想法，例如：从旧锅炉房开始，做八排交替的跨道、滑铲与跳越，每排都留空道。</p>
-          </article>
-          <article class="devPrompt">
-            <div class="devPromptHead"><h3>玩法模组 · 提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-mod-web">复制提示词</button></div>
-            <pre id="prompt-mod-web">为《别回头》制作一个原创玩法模组，提供可直接下载导入的 .dlb 文件（UTF-8 纯 JSON，不压缩，最多 8192 字符），也可用 .json。不能给文件时只输出 JSON，不加注释或 Markdown。仅含 schema（固定数字 1）、name（1–24 个中英文、数字、空格或短横线）和非空 mod 对象。不要脚本、外链或其他字段。mod：speed 是跑速倍率 0.7–1.3，jump 是起跳速度倍率 0.8–1.2，默认均为 1。
-格式参考：{&quot;schema&quot;:1,&quot;name&quot;:&quot;慢速高跳&quot;,&quot;mod&quot;:{&quot;speed&quot;:0.85,&quot;jump&quot;:1.12}}
-我的创意：</pre>
-            <p>在末尾加一句想法，例如：跑速倍率 0.85，起跳速度倍率 1.12，做一个慢速高跳练习。</p>
-          </article>
-        </div>
-        <article class="devPrompt devCombo">
-          <div class="devPromptHead"><h3>组合包 · 提示词</h3><button type="button" class="copyPrompt" data-copy="prompt-combo-web">复制提示词</button></div>
-          <pre id="prompt-combo-web">请为《别回头》制作名为“灯下回廊”的 .dlb 组合包。只输出 UTF-8 纯 JSON，不加注释、脚本、外部资源或其他字段。按以下结构制作金色点缀的暗色界面，从 B4 开始，跑速倍率 0.9、起跳速度倍率 1。设计六排障碍，每排按左中右写三个字符（. 空道、L 跳过、H 滑过、X 封道），每排至少一个点。
-格式参考：{"schema":1,"name":"灯下回廊","theme":{"accent":"#EDC779","panel":"#12201D","title":"#FFF1CD"},"map":{"base":"B4","spacing":18,"rows":[".L.","H.X","..L","XH.","...",".XL"]},"mod":{"speed":0.9,"jump":1}}</pre>
         </article>
-        <div class="devFoot">
-          <p>游戏内也能阅读：标题页 → 玩法说明 / 设置 → 开发者文档。</p>
-          <p>当前游戏版本 <strong>v1.12.10</strong>。仅主题正常计分；地图、雾效、行布局或模组影响玩法时，本局按练习模式记录。</p>
-        </div>
+        <article class="nfCardSoon">
+          <div class="kicker kickerDark">02 · 筹备中</div>
+          <b>下一个夜晚还在写。</b>
+          <p>之后的作品也会放在这里。</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="faq">
-    <div class="container">
-      <div class="sectionHead centered">
-        <div class="kicker kickerDark">NIGHT SHIFT NOTES</div>
-        <h2>夜班须知。</h2>
+  <section class="nfSection nfAbout" id="about">
+    <div class="container nfAboutGrid">
+      <div>
+        <div class="kicker kickerDark">ABOUT · 关于</div>
+        <h2>关于 NIGHTFALL</h2>
+        <p>这是一个人的独立游戏项目，名字取夜里最暗的时刻。目前在做小体量的第一人称游戏：短、能跑起来、有点吓人，也尽量免费。</p>
+        <p>《别回头 · 夜班跑酷》的源码与发布都在 GitHub；地图、主题和模组可以在游戏内用 <code>.dlb</code> 文件导入。</p>
       </div>
-      <div class="faqList">
-        <details class="faqItem">
-          <summary>游戏收费吗？</summary>
-          <p>免费下载，没有付费道具或体力限制。游戏里有一个可选的「♥ 赞赏」入口，不打赏也能完整游玩。</p>
-        </details>
-        <details class="faqItem">
-          <summary>一定要注册账号吗？</summary>
-          <p>下载 APK 本身不需要注册或登录。手机版和电脑网页版进入游戏时都需要先用一个邮箱注册账号，并输入邮箱收到的验证码（5 小时内有效）。一个邮箱、一个昵称都只能注册一次；登录后本机会记住，之后打开自动进入。账号用于排行榜、投稿和反馈。</p>
-        </details>
-        <details class="faqItem">
-          <summary>需要联网吗？</summary>
-          <p>打开或下载游戏、注册登录、排行榜和投稿需要联网；登录之后的跑酷本体可以离线游玩。第一次注册时邮箱验证码需要联网接收。</p>
-        </details>
-        <details class="faqItem">
-          <summary>支持哪些平台？</summary>
-          <p>手机上目前只有 Android APK，需要 Android 7.0 或更高版本。电脑上新增了网页版，用桌面浏览器打开即可直接玩；没有 iOS 客户端，也没有 Windows 安装包。</p>
-        </details>
-        <details class="faqItem">
-          <summary>电脑版怎么玩？</summary>
-          <p>点页面上的「电脑版（浏览器直接玩）」即可，免安装，推荐使用 Chrome / Edge。进入后需要先登录同一个账号；操作是 A / D 换道、空格或 W 起跳、S 或 ↓ 滑铲、Q 按住回头、P 暂停。网页版和安卓版共用同一张在线排行榜，登录后成绩会自动提交。</p>
-        </details>
-        <details class="faqItem">
-          <summary>游戏里的公告和新版本怎么提示？</summary>
-          <p>标题页右上角有「公告」按钮，新公告会自动弹出。设置中还有「检查更新」，启动时也会在后台检查。公告正文里的 https:// 链接可以直接点开（Android 用系统浏览器，电脑网页版打开新标签页）。同一版本的国内下载链接会排在备用链接前面，没有新版时不提示下载，更新只会打开外部页面，不会自动下载或安装。当前版本是 v1.12.10。</p>
-        </details>
-        <details class="faqItem">
-          <summary>吓人吗？适合谁？</summary>
-          <p>有怪物追逐、突然出现的红灯和闪烁画面，建议 16 岁以上；对闪烁画面敏感的人请谨慎游玩。游戏里的音效建议戴耳机，但也请注意音量。</p>
-        </details>
-        <details class="faqItem">
-          <summary>APK 怎么安装？</summary>
-          <p>下载完成后用文件管理器打开，按 Android 提示允许「安装未知应用」即可。v1.12.10 优先使用蓝奏云下载：<a href="https://wwaqq.lanzoum.com/iqqOL4ld1rzc" target="_blank" rel="noopener">打开下载页</a>，提取码 <code>938t</code>；GitHub Releases 是备用下载，两个包使用同一份正式签名 APK。</p>
-        </details>
+      <div class="nfAboutLinks">
+        <a href="game/index.html#developers"><b>开发者文档</b><span>THEME · MAP · MOD</span></a>
+        <a href="game/index.html"><b>《别回头》官网</b><span>DOWNLOAD · PLAY</span></a>
+        <a href="https://github.com/qyq2009/dont-look-back" target="_blank" rel="noopener"><b>GitHub 仓库</b><span>SOURCE · RELEASES ↗</span></a>
+        <a href="play/index.html"><b>电脑网页版</b><span>PLAY IN BROWSER ↗</span></a>
       </div>
     </div>
   </section>
@@ -877,63 +150,22 @@ kbd, .touchKey { display: inline-block; font-family: var(--mono); font-size: 10p
   <div class="container">
     <div class="footerTop">
       <div class="footerBrand">
-        <span class="logoMark"><i></i>别回头</span>
-        <p>NIGHT SHIFT RUN · 第一人称 3D 夜班无尽跑酷<br>跑下去，别撞上，也别总回头看它。</p>
+        <span class="logoMark"><i></i>NIGHTFALL</span>
+        <p>独立游戏 · 夜还很长<br>© 2027 NIGHTFALL · 别回头 / Night Shift Run</p>
       </div>
       <nav class="footerLinks" aria-label="页脚导航">
         <a href="#top">回到顶部</a>
-        <a href="#download">下载</a>
-        <a href="play/index.html" target="_blank" rel="noopener">电脑版</a>
-        <a href="#developers">开发者文档</a>
-        <a href="https://wwaqq.lanzoum.com/iqqOL4ld1rzc" target="_blank" rel="noopener">蓝奏云 · 提取码 938t</a>
-        <a href="https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10" target="_blank" rel="noopener">GitHub 备用</a>
-        <a href="https://github.com/qyq2009/dont-look-back" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="#projects">作品</a>
+        <a href="game/index.html">别回头官网</a>
+        <a href="play/index.html" target="_blank" rel="noopener">网页版</a>
+        <a href="https://github.com/qyq2009/dont-look-back" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
-    <div class="footerSections">
-      <div class="footerBlock">
-        <h3>Credits</h3>
-        <p>开场短片：项目素材。画面与怪物来自短片，游戏内为程序实时生成的 3D 场景。</p>
-        <p>配乐：Kevin MacLeod（<a href="https://incompetech.com/" target="_blank" rel="noopener">incompetech.com</a>）— “Lightless Dawn”、“Mistake the Getaway”、“The House of Leaves”、“Ice Demon”。按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons: By Attribution 4.0</a> 使用。</p>
-        <p>其余画面、纹理、模型、关卡与音效由代码实时生成。</p>
-      </div>
-      <div class="footerBlock">
-        <h3>Notes</h3>
-        <p>本站是《别回头 · 夜班跑酷》的静态宣传页；站内页面不放置广告或统计脚本。</p>
-        <p>游戏账号、排行榜与投稿数据由 Bmob 后端云提供；投稿仅作者可见。</p>
-        <p>项目主页 / 最新版本：<a href="https://github.com/qyq2009/dont-look-back" target="_blank" rel="noopener">GitHub</a>。</p>
-      </div>
-    </div>
     <div class="footerWarn">
-      <strong>内容提示：</strong>含惊悚、追逐、闪烁灯光与突然出现的画面，建议 16 岁以上；光敏性癫痫患者请谨慎游玩。<br>
-      © 2026 Parallax · 别回头 / Night Shift Run · v1.12.10
+      <strong>内容提示：</strong>作品含惊悚、追逐、闪烁灯光与突然出现的画面，建议 16 岁以上；光敏性癫痫患者请谨慎游玩。<br>
+      2027 新年快乐 · 愿今晚的夜班顺利结束。
     </div>
   </div>
 </footer>
-<script>
-document.querySelectorAll('.copyPrompt').forEach(function(button){
-  var label = button.textContent, timer;
-  button.setAttribute('aria-live', 'polite');
-  button.addEventListener('click', async function(){
-    var pre = document.getElementById(button.getAttribute('data-copy'));
-    if(!pre) return;
-    clearTimeout(timer);
-    try {
-      await navigator.clipboard.writeText(pre.textContent);
-    } catch (error) {
-      var selection = window.getSelection();
-      var range = document.createRange();
-      range.selectNodeContents(pre);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      var copied = false;
-      try { copied = document.execCommand('copy'); } catch (ignored) {}
-      if(!copied){ button.textContent = '已选中，请长按复制'; return; }
-    }
-    button.textContent = '已复制';
-    timer = setTimeout(function(){ button.textContent = label; }, 1800);
-  });
-});
-</script>
 </body>
 </html>
