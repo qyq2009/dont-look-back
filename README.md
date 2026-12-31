@@ -3,7 +3,8 @@
 《别回头 · 夜班跑酷》的静态宣传页，部署在 **GitHub Pages**（免费）。
 
 - 网站地址：https://qyq2009.github.io/dont-look-back/
-- 下载 Android APK：https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10
+- 下载 Android APK（蓝奏云优先，提取码 `938t`）：https://wwaqq.lanzoum.com/iqqOL4ld1rzc
+- GitHub 备用下载：https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10
 - 开发者文档（直接打开，无需先下载压缩包）：https://qyq2009.github.io/dont-look-back/#developers
 - 电脑网页版（浏览器直接玩）：https://qyq2009.github.io/dont-look-back/play/
 - 当前游戏版本：v1.12.10（Android 7.0+，约 65 MB；电脑网页版可在浏览器直接玩）
@@ -35,12 +36,13 @@
 
 ## 下载
 
-Android APK 从 GitHub Release 获取：
+Android APK 优先从蓝奏云获取：
 
-- 发布页：<https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10>
-- 固定版本附件：<https://github.com/qyq2009/dont-look-back/releases/download/v1.12.10/dlb-v11210.apk>
+- 蓝奏云：<https://wwaqq.lanzoum.com/iqqOL4ld1rzc>，提取码：`938t`
+- GitHub 备用发布页：<https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10>
+- GitHub 固定版本附件：<https://github.com/qyq2009/dont-look-back/releases/download/v1.12.10/dlb-v11210.apk>
 
-v1.12.10 没有新版蓝奏云镜像；旧的蓝奏云链接只对应旧版本，海报和下载区不再给出旧链接。更新 Release 附件时请同步修改页面、README 与下载区中的版本号、附件文件名和哈希。
+更新 Release 或蓝奏云附件时请同步修改页面、README 与下载区中的版本号、链接、提取码、附件文件名和哈希。
 
 ## 电脑网页版
 
