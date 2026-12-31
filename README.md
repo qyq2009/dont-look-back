@@ -1,12 +1,13 @@
 # 别回头 · 夜班跑酷 — 宣传网站
 
-《别回头 · 夜班跑酷》的静态宣传页，部署在 **GitHub Pages**（免费）。
+《别回头 · 夜班跑酷》的静态宣传页，同时部署在 **Altare** 和 **GitHub Pages**（后者保留）。
 
 - 网站地址：https://qyq2009.github.io/dont-look-back/
+- Altare 站点：https://dont-look-back.go.altare.global/
 - 下载 Android APK（蓝奏云优先，提取码 `938t`）：https://wwaqq.lanzoum.com/iqqOL4ld1rzc
 - GitHub 备用下载：https://github.com/qyq2009/dont-look-back/releases/tag/v1.12.10
 - 开发者文档（直接打开，无需先下载压缩包）：https://qyq2009.github.io/dont-look-back/#developers
-- 电脑网页版（浏览器直接玩）：https://qyq2009.github.io/dont-look-back/play/
+- 电脑网页版（浏览器直接玩）：https://dont-look-back.go.altare.global/play/index.html
 - 当前游戏版本：v1.12.10（Android 7.0+，约 65 MB；电脑网页版可在浏览器直接玩）
 
 ## 这是什么
@@ -64,6 +65,7 @@ Android APK 优先从蓝奏云获取：
 ## 部署记录
 
 - 平台：GitHub Pages（免费，公开仓库；需要 HTTPS 时自动开启）
+- Altare：`qyq2009/dont-look-back` 的 `main` 分支，静态站点，push 自动部署；`serve.json` 禁用 cleanUrls，网页版入口直接使用 `/play/index.html`。Altare 的 `serve -s` 会把目录入口回退到主页，因此根页面的内联脚本会把旧的 `/play/` 入口转到 `/play/index.html`。
 - 仓库：https://github.com/qyq2009/dont-look-back
 - 站点：https://qyq2009.github.io/dont-look-back/
 - Pages 来源：`main` 分支，根目录 `/`，`.nojekyll` 关闭 Jekyll 处理
