@@ -286,6 +286,43 @@ pre{font-family:var(--mono);font-size:.76rem;line-height:1.65;color:#cfe3dc;back
 .nfAboutLinks a:hover{border-color:var(--gold);color:var(--gold2)}
 .nfAboutLinks a span{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;color:var(--dim);white-space:nowrap}
 
+/* ---------- news ---------- */
+.newsTeaser{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;align-items:baseline;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink2);transition:padding-left .2s}
+.newsTeaser:hover{padding-left:6px}
+.newsTeaserMeta{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;color:var(--gold);min-width:146px}
+.newsTeaserMain{flex:1 1 420px}
+.newsTeaser h2{font-size:clamp(1.25rem,2.6vw,1.65rem);margin:0 0 6px;color:var(--ink)}
+.newsTeaser p{color:var(--muted);font-size:.86rem;margin:0}
+.newsTeaserGo{font-family:var(--mono);font-size:.7rem;color:var(--gold2);white-space:nowrap}
+.newsArticle{padding:140px 0 84px}
+.newsArticle .container{width:min(760px,92vw)}
+.newsHead{padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.newsArticle h1{font-size:clamp(2.1rem,5vw,3rem);letter-spacing:.02em;margin:14px 0 12px}
+.newsBrief{color:var(--muted);font-size:1rem;max-width:60ch;margin:0}
+.newsArticle h2{font-size:clamp(1.25rem,2.6vw,1.55rem);margin:36px 0 14px;padding-top:4px}
+.newsArticle h3{font-size:1.05rem;margin:26px 0 10px;color:var(--gold2)}
+.newsArticle p{color:var(--ink2);margin:0 0 12px;font-size:.95rem}
+.newsArticle ul{margin:0 0 16px;padding-left:1.2em;color:var(--ink2);font-size:.95rem}
+.newsArticle li{margin:8px 0;padding-left:2px}
+.newsArticle li strong{color:var(--ink);font-weight:600}
+.newsMult{font-family:var(--mono);font-size:.68rem;letter-spacing:.02em;color:var(--gold);border:1px solid rgba(232,189,116,.34);padding:1px 5px;white-space:nowrap;margin-left:4px;display:inline-block}
+.newsCtas{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.newsLinks{display:grid;gap:0;margin:14px 0 20px;border-top:1px solid var(--line2)}
+.newsLinks a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 2px;border-bottom:1px solid var(--line2);text-decoration:none;color:var(--ink2);font-size:.88rem;transition:color .2s}
+.newsLinks a:hover{color:var(--gold2)}
+.newsLinks span{font-family:var(--mono);font-size:.66rem;color:var(--dim);white-space:nowrap}
+.newsCallout{border-left:2px solid var(--gold);background:rgba(232,189,116,.045);padding:14px 18px;color:var(--muted);font-size:.86rem;margin:24px 0}
+.newsNav{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;margin-top:42px;padding-top:20px;border-top:1px solid var(--line2);font-size:.84rem}
+.newsNav a{color:var(--gold);text-decoration:none}
+.newsList{margin-top:30px;border-top:1px solid var(--line)}
+.newsItem{display:block;padding:26px 0;border-bottom:1px solid var(--line2);text-decoration:none;color:var(--ink2);transition:padding-left .2s}
+.newsItem:hover{padding-left:8px}
+.newsItemDate{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;color:var(--gold)}
+.newsItem h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:10px 0;color:var(--ink)}
+.newsItem p{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.newsItemGo{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;color:var(--gold)}
+.newsIndex{padding-bottom:100px}
+
 /* ---------- responsive ---------- */
 @media (max-width:960px){
   .navLinks{display:none}
@@ -303,6 +340,7 @@ pre{font-family:var(--mono);font-size:.76rem;line-height:1.65;color:#cfe3dc;back
   .nyHang{right:2vw;gap:10px}
   .lantern{width:38px}
   .lanternB{width:28px}
+  .newsArticle{padding:112px 0 64px}
 }
 @media (max-width:560px){
   body{font-size:15.5px}
@@ -314,6 +352,9 @@ pre{font-family:var(--mono);font-size:.76rem;line-height:1.65;color:#cfe3dc;back
   .kicker{letter-spacing:.16em}
   .controlRow{flex-wrap:wrap;gap:8px}
   .scrollCue{display:none}
+  .newsLinks a{flex-wrap:wrap;gap:4px}
+  .newsCtas .btn{flex:1 1 100%}
+  .newsTeaserMeta{min-width:0}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}

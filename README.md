@@ -4,6 +4,7 @@
 
 - 网站地址：https://nightfall.dpdns.org/
 - 游戏官网：https://nightfall.dpdns.org/game/
+- 最新公告：https://nightfall.dpdns.org/news/v1.14.0/
 - Altare 站点：https://dont-look-back.go.altare.global/
 - 下载 Android APK（当前主渠道）：https://dlb-online.go.altare.global/dlb-v1140.apk
 - GitHub 备用下载：https://github.com/qyq2009/dont-look-back/releases/download/v1.14.0/dlb-v1140.apk
@@ -28,6 +29,7 @@
 ## 页面内容
 
 - `index.html`：NIGHTFALL 品牌主页（无外部依赖、无统计脚本、无广告脚本）；`game/index.html`：《别回头》官网
+- `news/`：更新公告列表与 v1.14.0 公告详情页
 - `assets/hero.jpg` 等：开场短片静帧；`assets/teaser.mp4` 为压缩后的 15 秒开场短片
 - `assets/og.jpg`：社交分享图（1200×630）
 - `assets/qr.png`：下载区二维码
@@ -91,3 +93,4 @@ Android APK（v1.14.0，正式签名，可直接覆盖 v1.12.10）：
 - 2026-12-27：发布 v1.12.10。新增设置内文件导入（`.dlb` / `.json` 自动识别主题、地图、模组与组合包，确认后应用；安卓通过系统文件选择器读取 UTF-8，最多 32KB），地图行布局、雾色浓度、模组倍率和主题配色；含地图或模组的配置按练习模式不计正式成绩。新增自动/手动版本检查、同版本下载链接筛选与登录失效后的补传；宣传主页加入完整开发者文档、AI 提示词与四份示例，网页版和 APK 同步更新。
 - 2026-12-31：官网和发布说明首选蓝奏云（提取码 `938t`），GitHub 备用。两个渠道下载的 v1.12.10 安装包已核验，SHA-256 一致。
 - 2027-01-01：更新到 v1.14.0（10 种玩法模式、2–4 人联机竞速、人机对局、好友虚影、创作工坊、发布包加固），同步新网页版与开发者文档；GitHub Release `v1.14.0` 已补充附件 `dlb-v1140.apk`（SHA-256 已核验）。蓝奏云尚未更新。
+- 2027-01-01：官网新增公开公告板 `/news/` 与 v1.14.0 公告详情页 `/news/v1.14.0/`，主页、游戏官网与页脚加入入口。
